@@ -789,9 +789,66 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
  cylinder(31,7,-31,.12,.8,14,0x5d6670);for(let y=2;y<13;y+=3){box(31,y,-31,3.2-y*.17,.12,1.1,0x5d6670)}cylinder(31,15,-31,.08,.08,3,0x5d6670);
  // player
  const player=new THREE.Group();scene.add(player);const body=new THREE.Mesh(new THREE.CapsuleGeometry(.42,.85,5,10),mat(0x263d65));body.position.y=1.1;body.castShadow=true;player.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.34,20,16),mat(0xd8a987));head.position.y=1.95;head.castShadow=true;player.add(head);const hair=new THREE.Mesh(new THREE.SphereGeometry(.36,16,12),mat(0x3b2c2b));hair.position.set(0,2.15,-.05);hair.scale.set(1,.65,1);player.add(hair);player.position.set(0,0,8);
- // NPCs
+ // NPCs — upgraded, character-specific stylized 3D designs.
  const npcs=[];
- function npc(name,x,z,shirt,hairColor,dialog){const g=new THREE.Group();scene.add(g);const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.38,.8,5,10),mat(shirt));torso.position.y=1.05;torso.castShadow=true;g.add(torso);const h=new THREE.Mesh(new THREE.SphereGeometry(.32,18,14),mat(0xe0b28f));h.position.y=1.9;g.add(h);const hair=new THREE.Mesh(new THREE.SphereGeometry(.36,16,12),mat(hairColor));hair.position.set(0,2.08,-.04);hair.scale.set(1,.65,1);g.add(hair);g.position.set(x,0,z);npcs.push({name,group:g,dialog});return g}
+ const skinMat=mat(0xf0c5a5),whiteMat=mat(0xf4f1e9),darkMat=mat(0x252536),blackMat=mat(0x171722),blueMat=mat(0x263d76),redMat=mat(0xd83c55),goldMat=mat(0xd5aa43),eyeMat=mat(0x273a55);
+ function detailSphere(g,x,y,z,sx,sy,sz,color){const m=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),mat(color));m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;g.add(m);return m}
+ function detailBox(g,x,y,z,w,h,d,color){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));m.position.set(x,y,z);m.castShadow=true;g.add(m);return m}
+ function npc(name,x,z,shirt,hairColor,dialog){
+  const g=new THREE.Group();scene.add(g);
+  const looks={
+   Marinette:{skin:0xf3c7aa,hair:0x202b48,top:0xe7dce0,accent:0xd83c55,style:'pigtails',bottom:0x263d76},
+   Adrien:{skin:0xf1c9a7,hair:0xf0d36c,top:0xf5f1df,accent:0x9cbd4d,style:'swept',bottom:0x263d76},
+   Alya:{skin:0x9b6046,hair:0x4a2925,top:0xd44c55,accent:0x273b67,style:'long',bottom:0x283c67,glasses:true},
+   Nino:{skin:0x9a654b,hair:0x29252a,top:0x4c8b78,accent:0x394b70,style:'cap',bottom:0x28364b,glasses:true},
+   Chloé:{skin:0xf0c7a6,hair:0xf0d36b,top:0xf4e8c9,accent:0xd4ad43,style:'ponytail',bottom:0x344d7a},
+   Sabrina:{skin:0xf0c6a6,hair:0x805039,top:0x8c526c,accent:0xd9c3a5,style:'ponytail',bottom:0x343b63},
+   Juleka:{skin:0xe7b9a5,hair:0x4a315e,top:0x51436d,accent:0x9c779d,style:'long',bottom:0x252637},
+   Rose:{skin:0xf4cbb4,hair:0xe6c18a,top:0xf0a9bc,accent:0xf4d8dc,style:'bob',bottom:0xeee2d7},
+   Mylène:{skin:0xe7b99e,hair:0x5b3c32,top:0xb3a078,accent:0x6d8b70,style:'bob',bottom:0x4b5264},
+   Ivan:{skin:0x9d6d57,hair:0x332a29,top:0x536879,accent:0x303b4a,style:'short',bottom:0x343b4b},
+   Max:{skin:0x9a654b,hair:0x242329,top:0x456b91,accent:0x293b54,style:'short',bottom:0x293b54,glasses:true},
+   Kim:{skin:0xc58c69,hair:0x292326,top:0x3d9a86,accent:0xe0c14e,style:'short',bottom:0x343b55}
+  };
+  const p=looks[name]||{skin:0xe0b28f,hair:hairColor,top:shirt,accent:0x394b70,style:'short',bottom:0x30384b};
+  const top=mat(p.top),bottom=mat(p.bottom),skin=mat(p.skin),hair=mat(p.hair),accent=mat(p.accent);
+  const legs=new THREE.Group();g.add(legs);
+  [-.19,.19].forEach(x=>{const leg=new THREE.Mesh(new THREE.CylinderGeometry(.105,.12,.72,12),bottom);leg.position.set(x,.39,0);leg.castShadow=true;g.add(leg);detailSphere(g,x,.07,-.04,.14,.08,.23,0x30303b)});
+  const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.34,.66,5,12),top);torso.position.y=1.13;torso.castShadow=true;g.add(torso);
+  // collar, jacket/cardigan accents and arms
+  detailBox(g,0,1.48,-.285,.28,.12,.055,p.accent);
+  [-.43,.43].forEach((x,i)=>{const arm=new THREE.Mesh(new THREE.CylinderGeometry(.105,.12,.72,12),top);arm.position.set(x,1.15,0);arm.rotation.z=x<0?-.12:.12;arm.castShadow=true;g.add(arm);detailSphere(g,x, .77,0,.11,.11,.11,p.skin)});
+  const face=detailSphere(g,0,1.96,-.015,.31,.37,.29,p.skin);
+  // ears
+  [-.31,.31].forEach(x=>detailSphere(g,x,1.94,-.01,.07,.1,.07,p.skin));
+  // hair cap and signature fringe
+  detailSphere(g,0,2.19,.015,.34,.25,.32,p.hair);
+  if(p.style==='pigtails'){
+   [-.34,.34].forEach((x,i)=>{detailSphere(g,x,2.02,.02,.15,.22,.15,p.hair);detailSphere(g,x*1.25,1.83,.02,.12,.22,.13,p.hair)});
+   detailSphere(g,-.13,2.17,-.27,.18,.13,.11,p.hair);detailSphere(g,.12,2.13,-.28,.18,.12,.1,p.hair);
+  }else if(p.style==='swept'){
+   detailSphere(g,.12,2.28,-.18,.27,.12,.17,p.hair);detailSphere(g,-.16,2.18,-.26,.19,.1,.09,p.hair);
+  }else if(p.style==='long'){
+   detailSphere(g,-.3,1.83,.02,.12,.48,.14,p.hair);detailSphere(g,.3,1.83,.02,.12,.48,.14,p.hair);detailSphere(g,0,2.16,-.25,.3,.14,.12,p.hair);
+  }else if(p.style==='ponytail'){
+   detailSphere(g,.28,2.08,.22,.13,.16,.14,p.hair);detailSphere(g,.34,1.82,.35,.12,.28,.12,p.hair);detailSphere(g,0,2.18,-.25,.3,.13,.12,p.hair);
+  }else if(p.style==='cap'){
+   detailSphere(g,0,2.35,-.01,.39,.12,.37,0x29364d);detailSphere(g,0,2.29,-.3,.35,.045,.16,0x29364d);
+  }else{
+   detailSphere(g,0,2.17,-.25,.31,.14,.12,p.hair);
+   if(p.style==='bob'){detailSphere(g,-.29,1.88,.01,.13,.34,.14,p.hair);detailSphere(g,.29,1.88,.01,.13,.34,.14,p.hair)}
+  }
+  // eyes, brows and character-specific glasses
+  [-.115,.115].forEach(x=>{detailSphere(g,x,1.99,-.282,.045,.055,.025,0xffffff);detailSphere(g,x,1.99,-.306,.022,.035,.014,name==='Adrien'?0x55a86a:0x344b65);detailSphere(g,x,2.09,-.29,.075,.018,.025,p.hair)});
+  if(p.glasses){[-.115,.115].forEach(x=>{const ring=new THREE.Mesh(new THREE.TorusGeometry(.085,.018,6,18),mat(name==='Alya'?0xc83d48:0x252a35));ring.position.set(x,1.99,-.335);g.add(ring)});detailBox(g,0,1.99,-.33,.09,.025,.025,name==='Alya'?0xc83d48:0x252a35)}
+  // distinctive outfit details
+  if(name==='Marinette'){detailSphere(g,0,1.28,-.32,.1,.13,.025,0xd84962);detailBox(g,0,.92,-.32,.38,.06,.035,0x293d75)}
+  if(name==='Adrien'){detailBox(g,0,1.26,-.32,.07,.32,.035,0x9cbd4d);detailSphere(g,0,1.46,-.34,.08,.06,.03,0x9cbd4d)}
+  if(name==='Nino')detailSphere(g,0,1.14,-.34,.13,.13,.025,0x394b70);
+  if(name==='Chloé')detailSphere(g,.35,2.14,.25,.08,.08,.08,0xd7b34c);
+  if(name==='Rose')detailSphere(g,0,2.25,-.28,.09,.09,.04,0xf5d5df);
+  g.position.set(x,0,z);npcs.push({name,group:g,dialog});return g
+ }
  npc('Marinette',-4,1,0x304c85,0x27303c,'Hi! You must be the new student. I’m Marinette. I can show you around if you like.');
  npc('Adrien',3,-4,0xd8c64e,0x9a7043,'Hey! Welcome to our school. The courtyard is a good place to meet everyone.');
  npc('Alya',-9,-5,0x8c3848,0x34251f,'I’m Alya. I love finding interesting stories. Have you explored the school yet?');
