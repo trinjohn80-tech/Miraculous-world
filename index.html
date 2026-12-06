@@ -84,6 +84,13 @@ nav button{white-space:nowrap}
 .life-main-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(230px,.8fr);gap:14px;align-items:start}.life-location-card,.life-side-card{padding:20px;background:#fff;border:1px solid #e8deef;border-radius:18px}.life-location-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.life-weather{font-size:12px;color:#6e6680}.life-location-card h3{font-size:25px;margin:12px 0 5px}.life-location-card>p{color:var(--muted);line-height:1.6}.life-npc-line{margin:16px 0;padding:14px;border-radius:13px;background:#f7f1fb;color:#493b5d;line-height:1.65;min-height:62px}.life-action-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.life-action{padding:13px;text-align:left;border:1px solid #e5d9ed;border-radius:13px;background:#fffaff;color:#332744;cursor:pointer}.life-action strong{display:block;margin-bottom:5px}.life-action small{display:block;color:#746980;line-height:1.4}.life-action:disabled{opacity:.45;cursor:not-allowed}.life-side-card h3{font-size:16px;margin:0 0 9px}.life-side-card h3:not(:first-child){margin-top:19px}.life-side-card ul{padding-left:19px;margin:0;color:#62596f;font-size:13px;line-height:1.8}.life-friend-list{display:grid;gap:8px}.life-friend{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#5d536b}.life-journal{max-height:170px;overflow:auto;font-size:12px;line-height:1.65;color:#665d72}.life-journal p{margin:0 0 7px}.life-side-card button{width:100%;margin-top:10px;font-size:12px}.life-travel{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px;padding:14px;border-radius:15px;background:#eee8f6}.life-travel>span{font-size:12px;font-weight:800;color:#5d4b73}.life-travel #life-places{display:flex;gap:7px;flex-wrap:wrap}.life-place{border:0;border-radius:99px;padding:8px 12px;background:#fff;color:#514163;font-weight:750;font-size:12px;cursor:pointer}.life-place.active{background:#33264c;color:#fff}.life-save-note{font-size:11px;color:var(--muted);margin:12px 0 0}
 @media(max-width:760px){.life-sim-heading{align-items:flex-start;flex-direction:column}.life-main-grid{grid-template-columns:1fr}.life-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.life-action-list{grid-template-columns:1fr}}
 
+
+/* SHARED THEORY COMMUNITY LINKS */
+.theory-community{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.8fr);gap:18px;align-items:center;padding:23px;border:1px solid #e5d7ed;border-radius:20px;background:linear-gradient(125deg,#f5efff,#fff3f7);margin:18px 0 22px}
+.theory-community h3{margin:7px 0;font-size:22px}.theory-community-copy>p{font-size:14px;line-height:1.6;color:#62576f;margin:8px 0}.theory-community-safety{padding:10px 12px;border-radius:11px;background:#fff;color:#66566f}
+.theory-community-actions{display:grid;gap:10px}.theory-community-actions a{text-align:center;text-decoration:none}.theory-community-note{grid-column:1/-1;margin:0;font-size:12px;color:#71677d}.theory-local-heading{margin:22px 0 10px}.theory-local-heading h3{margin:0 0 5px}.theory-local-heading p{font-size:13px;color:var(--muted);margin:0}
+@media(max-width:700px){.theory-community{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -199,18 +206,24 @@ nav button{white-space:nowrap}
 <p class="akuma-note">Count guide: these are documented counts or minimum known counts, mainly from the show's tracking references through Season 5. Some totals include off-screen re-akumatizations; “+” means the exact total is not fully clear. A character can return in a different villain form, so the count is for the civilian person, not just one costume. Newer seasons may add more.</p>
 </section>
 
-<section class="section" id="theories"><div class="section-head"><div><div class="kicker">The fandom detective board</div><h2>Fan theories & thoughts</h2></div><p class="sub">Share a theory, make a prediction, or explore what other fans are wondering about!</p></div>
+<section class="section" id="theories"><div class="section-head"><div><div class="kicker">The fandom detective board</div><h2>Fan theories & thoughts</h2></div><p class="sub">Read public fan theories, join discussions, and share your own ideas with the community.</p></div>
+<div class="theory-community">
+ <div class="theory-community-copy"><span class="kicker">PUBLIC FAN COMMUNITY</span><h3>🌐 The Miraculous World Theory Board</h3><p>These discussions are shared on GitHub, so fans can read the same theories and join the conversation from different devices.</p><p class="theory-community-safety">Community reminder: keep your posts about the show. Don't include your full name, school, address, phone number, or other private information. Be kind when responding to other fans.</p></div>
+ <div class="theory-community-actions"><a class="btn" href="https://github.com/trinjohn80-tech/Miraculous-world/discussions" target="_blank" rel="noopener noreferrer">Browse everyone’s theories ↗</a><a class="btn secondary" href="https://github.com/trinjohn80-tech/Miraculous-world/discussions/new" target="_blank" rel="noopener noreferrer">Start a new theory ↗</a></div>
+ <p class="theory-community-note">GitHub may ask you to sign in to create or reply to a discussion. Public discussions can be read by visitors.</p>
+</div>
+<div class="theory-local-heading"><h3>📝 Your notes on this device</h3><p>Use this space for personal drafts. These notes are not posted to the public board.</p></div>
 <form class="theory-form" id="theory-form">
- <h3>✍️ Add your theory</h3>
+ <h3>✍️ Save a private theory draft</h3>
  <label for="theory-name">Your display name</label><input id="theory-name" maxlength="24" placeholder="e.g. BugabooFan" required>
  <label for="theory-title">Theory title</label><input id="theory-title" maxlength="70" placeholder="What if...?" required>
  <label for="theory-topic">Theory category</label><select id="theory-topic"><option>Character theory</option><option>Secret identity theory</option><option>Kwami / Miraculous theory</option><option>Villain theory</option><option>Future episode prediction</option><option>Episode discussion</option><option>Other</option></select>
  <label for="theory-body">Your thoughts</label><textarea id="theory-body" maxlength="1200" placeholder="Tell everyone what you think and why..." required></textarea>
  <button class="btn" type="submit">Post my theory ✨</button>
- <p class="theory-note">Prototype note: posts are saved only in this browser on this device. They are not visible to other visitors yet. A shared online community needs a secure database and moderation.</p>
+ <p class="theory-note">Private draft only: this stays in your current browser. To share with everyone, use “Start a new theory” above.</p>
 </form>
-<div class="section-head"><h3>Community theories</h3><span class="tag dark" id="theory-count">0 theories</span></div>
-<div class="theory-list" id="theory-list" aria-live="polite"><div class="empty-theories">No theories posted yet. Be the first to start a discussion!</div></div>
+<div class="section-head"><h3>Your saved drafts</h3><span class="tag dark" id="theory-count">0 theories</span></div>
+<div class="theory-list" id="theory-list" aria-live="polite"><div class="empty-theories">No private drafts saved yet. Public theories are available on the Theory Board above.</div></div>
 </section>
 
 <section class="section" id="rewards"><div class="section-head"><div><div class="kicker">Come back and power up</div><h2>Daily Rewards & Power Shop</h2></div><p class="sub">Check in once a day to earn Miraculous Stars, build a streak, and unlock special roleplay power boosts.</p></div>
