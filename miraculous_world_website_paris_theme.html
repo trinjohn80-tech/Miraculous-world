@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17152d">
+<title>Miraculous World | Fan Website</title>
+<style>
+:root{--ink:#17152d;--night:#211d3b;--red:#ef4265;--pink:#ff9db7;--green:#8ee7b4;--cream:#fff8f6;--muted:#716b83;--gold:#ffd36a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,a{font:inherit}button{cursor:pointer}.topbar{position:sticky;top:0;z-index:10;background:#17152df2;color:white;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff20}
+.nav{max-width:1150px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:900;letter-spacing:.06em;display:flex;align-items:center;gap:10px}.brand-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--red);font-size:22px}
+nav{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}nav button{border:0;background:transparent;color:#e9e4f5;padding:9px 12px;border-radius:999px;font-size:13px}nav button:hover,nav button.active{background:#ffffff20;color:white}
+.hero{background:radial-gradient(circle at 18% 20%,#fa6b8b66,transparent 28%),radial-gradient(circle at 85% 80%,#75dca866,transparent 25%),linear-gradient(120deg,#17152d,#30234b 58%,#1d3041);color:white;overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #ffffff20;border-radius:50%;right:-120px;top:-170px;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff06}
+.hero-inner{max-width:1150px;margin:auto;padding:82px 22px 90px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;position:relative;z-index:1}
+.eyebrow{color:var(--pink);font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.hero h1{font-size:clamp(42px,7vw,78px);line-height:.98;margin:15px 0 20px;letter-spacing:-.055em}.hero h1 span{color:var(--pink)}.hero p{color:#e4dced;max-width:540px;line-height:1.7}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.btn{border:0;border-radius:999px;padding:12px 19px;font-weight:800;background:var(--red);color:white;box-shadow:0 8px 22px #ef426544}.btn.secondary{background:#ffffff18;border:1px solid #ffffff45;box-shadow:none}.btn.dark{background:var(--ink)}.btn:hover{transform:translateY(-2px)}
+.hero-art{min-height:330px;display:grid;place-items:center;position:relative}.orbit{width:min(330px,75vw);aspect-ratio:1;border:1px solid #ffffff4a;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#ffffff18,transparent 65%);box-shadow:0 0 80px #ff91b533}.orbit:before,.orbit:after{content:"";position:absolute;border:1px dashed #ffffff55;border-radius:50%;inset:24px}.orbit:after{inset:52px;border-style:solid}.duo{font-size:clamp(85px,14vw,145px);filter:drop-shadow(0 12px 25px #0008);z-index:1}.float{position:absolute;font-size:36px;animation:float 4s ease-in-out infinite}.f1{top:14%;left:5%}.f2{right:3%;top:26%;animation-delay:-1s}.f3{bottom:8%;left:18%;animation-delay:-2s}@keyframes float{50%{transform:translateY(-14px) rotate(8deg)}}
+main{max-width:1150px;margin:auto;padding:55px 22px 80px}.section{scroll-margin-top:95px;margin-bottom:68px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:23px}.kicker{color:var(--red);font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}.section h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.04em;margin:7px 0 0}.sub{color:var(--muted);line-height:1.6;max-width:620px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:white;border:1px solid #eee5ee;border-radius:20px;padding:20px;box-shadow:0 8px 28px #2b18300a}.card h3{margin:8px 0 7px}.card p{color:var(--muted);line-height:1.55;font-size:14px;margin:0}.avatar{height:145px;border-radius:15px;display:grid;place-items:center;font-size:66px;margin-bottom:15px;background:linear-gradient(135deg,#ffe0e9,#fff4f5)}.avatar.cat{background:linear-gradient(135deg,#d9f4e6,#f0fbf6)}.avatar.villain{background:linear-gradient(135deg,#e7def7,#f9f2ff)}.tag{display:inline-block;font-size:11px;font-weight:800;padding:5px 9px;border-radius:99px;background:#fff0f3;color:#c42c51;margin-top:12px}.tag.green{background:#e8f9ef;color:#24774b}.tag.dark{background:#eeeaf7;color:#57477a}
+.identity{margin-top:13px;border:1px dashed #e4cbd5;border-radius:12px;padding:10px 12px;background:#fff9fb;color:#7b5364;font-size:13px}.identity strong{color:var(--ink)}.reveal{border:0;background:transparent;color:#d6325a;font-weight:800;padding:8px 0 0}
+.magic-row{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}.magic{display:flex;align-items:center;gap:18px}.magic .emoji{font-size:52px;width:82px;height:82px;display:grid;place-items:center;border-radius:20px;background:#fff0f3;flex:none}.magic:nth-child(2) .emoji{background:#eaf8ef}
+.transform-box{background:linear-gradient(120deg,#211d3b,#343052);border-radius:24px;color:white;padding:28px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;overflow:hidden}.transform-box p{color:#d8d1e7}.transform-stage{width:155px;height:155px;border-radius:50%;background:radial-gradient(circle,#ffffff35,transparent 68%);display:grid;place-items:center;font-size:70px;position:relative}.transform-stage.active{animation:power .8s ease-in-out 2}.transform-stage.active:after{content:"✦";position:absolute;color:var(--gold);font-size:125px;animation:spin 1.8s linear infinite}@keyframes power{50%{transform:scale(1.12);filter:brightness(1.7)}}@keyframes spin{to{transform:rotate(360deg)}}
+.roleplay-panel{background:linear-gradient(135deg,#f6f0ff,#fff5f8);border:1px solid #e8dced;border-radius:22px;padding:22px}.roleplay-setup{max-width:620px;margin:auto;background:#fff;border-radius:18px;padding:22px}.roleplay-setup label{display:block;font-size:13px;font-weight:800;margin:13px 0 6px}.roleplay-setup input,.roleplay-setup select{width:100%;padding:12px;border:1px solid #e5dce8;border-radius:11px;background:white;font:inherit;color:var(--ink)}.roleplay-setup .btn{margin-top:18px}.roleplay-game{max-width:720px;margin:auto;background:#fff;border-radius:18px;padding:22px}.roleplay-status{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:800;color:#8a557c}.roleplay-art{font-size:54px;text-align:center;padding:20px}.roleplay-game h3{text-align:center;font-size:23px}.roleplay-game>p{text-align:center;line-height:1.7;color:#5d5669}.roleplay-choices{display:grid;gap:10px;margin:20px 0}.roleplay-choice{background:#f8f3fb;border:1px solid #e9deee;border-radius:13px;padding:13px 15px;text-align:left;font:inherit;font-weight:700;color:#342d48;cursor:pointer}.roleplay-choice:hover{border-color:#b88db8;background:#fff7fb}.roleplay-ending{padding:15px;border-radius:14px;background:#fff4d9;color:#584321;line-height:1.6;margin:16px 0}.roleplay-disclaimer{font-size:12px;color:var(--muted);line-height:1.5;margin:14px 2px 0}.rewards-panel{background:linear-gradient(135deg,#fff8df,#f5edff);border:1px solid #eadcf3;border-radius:22px;padding:22px}.reward-top{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}.reward-balance{background:#fff;border:1px solid #eadcf3;border-radius:16px;padding:14px 18px;font-weight:900;color:#7950a0}.reward-streak{font-size:13px;color:#6b5878;margin:8px 0 16px}.reward-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.reward-card{background:#fff;border:1px solid #eadff0;border-radius:16px;padding:16px}.reward-card h3{font-size:16px;margin:7px 0}.reward-card p{font-size:13px;line-height:1.5;color:#62596c}.reward-card .btn{margin-top:8px}.reward-note{font-size:12px;color:#70667a;line-height:1.5;margin-top:14px}@media(max-width:650px){.reward-grid{grid-template-columns:1fr}}
+.identity-record{background:#fff;border:1px solid #eee5ee;border-radius:15px;padding:15px}.identity-record h3{margin:5px 0}.identity-record p{font-size:13px;color:var(--muted);line-height:1.5;margin:5px 0}.identity-record button{border:0;background:#fff0f3;color:#b42c52;font-weight:800;border-radius:99px;padding:9px 12px;margin-top:8px}.identity-record .civilian{background:#f8f3fb;border-radius:10px;padding:9px;margin-top:9px;color:var(--ink)}
+input,select{max-width:100%;padding:10px;border:1px solid #e5dce8;border-radius:10px;font:inherit}.kwami-card,.mission-card,.trophy-card,.collection-card{background:#fff;border:1px solid #eee5ee;border-radius:18px;padding:17px}.kwami-card .avatar{height:90px;font-size:45px}.kwami-card p,.mission-card p,.trophy-card p,.collection-card p{font-size:13px;line-height:1.5;color:var(--muted)}.kwami-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.kwami-actions button{border:0;border-radius:99px;padding:9px 12px;background:#f7edf5;font-weight:800;color:#624466}.mission-card button{margin-top:10px}.locked{opacity:.58}.trophy-card strong{color:#986d16}
+.akuma-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}.akuma-card{background:#fff;border:1px solid #eee5ee;border-radius:18px;padding:17px;min-width:0}.akuma-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.akuma-emoji{font-size:27px}.akuma-count{font-size:11px;font-weight:900;color:#a72b52;background:#fff0f5;border-radius:99px;padding:6px 9px;white-space:nowrap}.akuma-card h3{margin:12px 0 2px;font-size:17px}.akuma-person{font-size:12px!important;font-weight:800;color:#8a6a86!important;margin:0 0 8px!important}.akuma-card p{font-size:13px;line-height:1.55;color:#5c5667}.akuma-card .tag{display:inline-block;margin-top:7px}.akuma-note{font-size:12px;line-height:1.6;color:var(--muted);background:#f8f5fa;padding:14px 16px;border-radius:13px;margin-top:16px}@media(max-width:900px){.akuma-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.akuma-grid{grid-template-columns:1fr}}.theory-form{background:#fff;border:1px solid #eee5ee;border-radius:22px;padding:22px;margin-bottom:18px}.theory-form label{display:block;font-size:13px;font-weight:800;margin:12px 0 6px}.theory-form input,.theory-form textarea,.theory-form select{width:100%;border:1px solid #e5dce8;border-radius:12px;padding:12px;font:inherit;background:#fff;color:var(--ink)}.theory-form textarea{min-height:115px;resize:vertical}.theory-note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:10px}.theory-list{display:grid;gap:13px}.theory-card{background:#fff;border:1px solid #eee5ee;border-radius:18px;padding:18px}.theory-meta{font-size:12px;color:var(--muted);margin:5px 0 10px}.theory-card p{line-height:1.6;white-space:pre-wrap;color:#514b60}.theory-actions{display:flex;gap:9px;align-items:center;margin-top:12px}.like-btn{border:1px solid #f0d5df;background:#fff5f8;color:#b92e55;border-radius:99px;padding:7px 12px;font-weight:800}.empty-theories{padding:22px;text-align:center;border:1px dashed #dfd3e2;border-radius:16px;color:var(--muted)}.quiz{background:#fff;border:1px solid #eee5ee;border-radius:22px;padding:25px}.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}.answer{border:1px solid #e8deea;border-radius:12px;background:#fff;padding:13px;text-align:left}.answer.selected{border-color:var(--red);background:#fff0f3}.feedback{min-height:25px;font-weight:800;margin-top:12px}
+.watch-panel{background:linear-gradient(135deg,#fff5f8,#f5f2ff);border:1px solid #eedde8;border-radius:22px;padding:22px}.watch-intro{display:flex;align-items:center;gap:14px}.watch-symbol{width:54px;height:54px;flex:none;border-radius:16px;background:#b92e55;color:white;display:grid;place-items:center;font-size:24px}.watch-intro h3{margin:0 0 5px}.watch-intro p,.watch-discuss p{margin:0;color:#5d5669;font-size:14px;line-height:1.55}.watch-controls{display:grid;grid-template-columns:1fr 2fr auto;align-items:end;gap:10px;margin:22px 0 14px}.watch-controls label{font-size:12px;font-weight:800}.watch-controls select,.watch-controls input{width:100%;padding:12px;border:1px solid #e5dce8;border-radius:11px;background:white;color:var(--ink);font:inherit}.watch-controls .btn{white-space:nowrap}.watch-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px}.watch-links a{font-weight:800;color:#a52b51}.watch-links span,.watch-note{font-size:12px;line-height:1.5;color:var(--muted)}.watch-discuss{display:flex;align-items:center;justify-content:space-between;gap:15px;background:#fff;border:1px solid #eee5ee;border-radius:15px;padding:15px;margin-top:18px}.watch-note{margin:14px 0 0}@media(max-width:760px){.watch-controls{grid-template-columns:1fr}.watch-discuss{align-items:flex-start;flex-direction:column}}.season-summaries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}.season-summary{background:#fff;border:1px solid #eee5ee;border-radius:18px;padding:20px}.season-summary h3{margin:7px 0 9px}.season-summary p{font-size:14px;line-height:1.6;color:#595366}.season-summary .season-number{font-size:11px;font-weight:900;letter-spacing:1.3px;color:var(--red)}.season-summary .season-purpose{background:#fff5f8;border-radius:12px;padding:11px;margin-top:12px;color:#51404c}.season-summary .season-purpose strong{color:#a52b51}.episode-list{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.season{padding:17px 12px;text-align:center;border-radius:15px;background:white;border:1px solid #eee5ee}.season b{display:block;font-size:20px;color:var(--red)}.season span{font-size:12px;color:var(--muted)}
+.map-wrap{border-radius:20px;overflow:hidden;border:1px solid #e8deea;background:white}.map-wrap iframe{width:100%;height:360px;border:0;display:block}.map-note{padding:13px 17px;color:var(--muted);font-size:13px}
+.sound-panel{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;background:#f2edf7;border-radius:17px;padding:17px 19px}.sound-panel p{margin:4px 0 0;color:var(--muted);font-size:13px}
+footer{background:#17152d;color:#e9e4f5;padding:30px 22px;text-align:center}footer small{color:#b9b1c8;line-height:1.6}
+@media(max-width:760px){.season-summaries{grid-template-columns:1fr}.nav{align-items:flex-start;flex-direction:column}.hero-inner{grid-template-columns:1fr;padding-top:58px}.hero-art{min-height:230px}.grid{grid-template-columns:1fr 1fr}.magic-row{grid-template-columns:1fr}.episode-list{grid-template-columns:repeat(3,1fr)}.transform-box{grid-template-columns:1fr}.transform-stage{margin:auto}.section-head{align-items:start;flex-direction:column}}
+@media(max-width:480px){nav{justify-content:flex-start}nav button{padding:8px 10px}.grid{grid-template-columns:1fr}.answers{grid-template-columns:1fr}.episode-list{grid-template-columns:repeat(2,1fr)}main{padding-top:38px}}
+/* MIRACULOUS WORLD — Ladybug x Cat Noir x Paris visual refresh */
+:root{--ink:#171722;--night:#10131d;--red:#e9274f;--pink:#ff8fa8;--green:#62d6a0;--cream:#fffaf5;--muted:#676675;--gold:#f5c65c;--paris:#dcecf5;--blue:#5c829d}
+html{scroll-padding-top:100px}
+body{background-color:#fffaf5;background-image:radial-gradient(circle at 18px 18px,#e9274f0b 2px,transparent 2.8px),radial-gradient(circle at 8px 8px,#17172208 1.5px,transparent 2.5px);background-size:42px 42px,42px 42px;color:#171722}
+.topbar{background:linear-gradient(100deg,#10131df7 0%,#1b1a2bf7 60%,#10251ff7 100%);border-bottom:3px solid #e9274f;box-shadow:0 8px 24px #15132124}
+.topbar:after{content:"PARIS  •  FRANCE  •  PARIS";display:block;text-align:center;padding:4px 12px;background:#e9274f;color:white;font-size:9px;font-weight:900;letter-spacing:.32em}
+.nav{padding-top:12px;padding-bottom:12px}.brand{letter-spacing:.1em;text-shadow:0 2px 12px #0005}.brand-mark{background:radial-gradient(circle,#fff 0 12%,transparent 13%),radial-gradient(circle at 30% 28%,#171722 0 7%,transparent 8%),radial-gradient(circle at 70% 68%,#171722 0 7%,transparent 8%),#e9274f;border:2px solid #fff;box-shadow:0 0 0 3px #e9274f;font-size:0}
+nav{gap:5px}nav button{font-weight:750;letter-spacing:.01em;transition:background .2s,transform .2s}nav button:hover,nav button.active{background:#e9274f;color:#fff;transform:translateY(-1px)}
+.hero{background:radial-gradient(circle at 12% 20%,#e9274f55,transparent 27%),radial-gradient(circle at 88% 75%,#62d6a044,transparent 24%),linear-gradient(118deg,#10131d 0%,#211d32 52%,#17352f 100%)}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(#fff 1.2px,transparent 1.8px);background-size:34px 34px;mask-image:linear-gradient(90deg,#000,transparent 72%)}
+.hero:after{width:480px;height:480px;right:-135px;top:-190px;border:2px dotted #ffffff45;box-shadow:0 0 0 22px #ffffff08,0 0 0 55px #ffffff07,0 0 0 90px #ffffff05}
+.hero-inner{padding-top:76px;padding-bottom:82px;gap:34px}.eyebrow{color:#ff9db1;letter-spacing:.24em}.hero h1{max-width:700px;text-shadow:0 5px 30px #0005}.hero h1 span{color:#ff718f}.hero p{color:#f0eaf0}.hero .actions .btn:first-child{background:#e9274f;box-shadow:0 9px 24px #e9274f55}.hero .btn.secondary{border-color:#ffffff70;background:#ffffff12}
+.orbit{border:2px dotted #ffffff75;background:radial-gradient(circle at 50% 48%,#ffffff1c,transparent 68%);box-shadow:0 0 0 12px #ffffff08,0 0 70px #e9274f3b}.orbit:before{border:2px dashed #ffffff65}.orbit:after{border:2px solid #62d6a077}.duo{display:flex;align-items:center;gap:8px;font-size:clamp(68px,11vw,116px);filter:drop-shadow(0 10px 14px #0008)}.f1,.f2,.f3{filter:drop-shadow(0 3px 6px #0008)}
+main{max-width:1200px;padding-top:62px}.section{position:relative;margin-bottom:76px;scroll-margin-top:112px}.section:before{content:"";position:absolute;z-index:-1;left:-22px;right:-22px;top:-24px;bottom:-28px;border-radius:30px;background:linear-gradient(135deg,#fffdfbde,#f8f3f0b8);border:1px solid #e9dfe0;box-shadow:0 12px 35px #22162508}.section:nth-of-type(2n):before{background:linear-gradient(135deg,#fff5f7e8,#f1f8f4d9);border-color:#f0dce2}.section-head{align-items:center;margin-bottom:26px}.kicker{color:#d91f49;letter-spacing:.22em}.section h2{color:#191824}.sub{color:#676575}
+.card{border:1px solid #eadfe2;border-radius:22px;box-shadow:0 10px 28px #2413230c;transition:transform .22s,box-shadow .22s,border-color .22s}.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px #24132318;border-color:#f0a9b9}.avatar{border:1px solid #f3d9df;background:radial-gradient(circle at 20% 25%,#fff 0 3px,transparent 4px),radial-gradient(circle at 76% 70%,#fff 0 3px,transparent 4px),linear-gradient(135deg,#ffd9e2,#fff2f3);background-size:auto,auto,cover}.avatar.cat{background:radial-gradient(circle at 20% 25%,#fff 0 3px,transparent 4px),linear-gradient(135deg,#d8f5e6,#effbf5)}.avatar.villain{background:linear-gradient(135deg,#e8e1f5,#fff4fb)}
+.tag{background:#ffe8ee;color:#b91840;border:1px solid #f6c6d2}.tag.green{background:#e4f8ed;color:#176f4a;border-color:#bdebd0}.tag.dark{background:#eeedf3;color:#38364b;border-color:#d9d7e2}.identity{background:linear-gradient(110deg,#fff5f7,#fff);border:1px dashed #e6a9b9;color:#805266}.identity strong{color:#171722}.reveal{color:#d91f49}
+.magic .emoji{background:radial-gradient(circle at 25% 25%,#fff 0 3px,transparent 4px),linear-gradient(135deg,#ffe1e8,#fff4f6);border:1px solid #f4d1da}.magic:nth-child(2) .emoji{background:linear-gradient(135deg,#dcf7e9,#f2fff8)}
+.btn{background:linear-gradient(110deg,#e9274f,#c91f48);border:1px solid #c91f48;box-shadow:0 7px 18px #e9274f35;transition:transform .18s,filter .18s,box-shadow .18s}.btn:hover{filter:brightness(1.06);box-shadow:0 10px 22px #e9274f42}.btn.secondary{background:#252332;border-color:#ffffff55}.btn.dark{background:#171722;border-color:#171722}
+.transform-box{background:radial-gradient(circle at 88% 20%,#62d6a033,transparent 28%),radial-gradient(circle at 12% 80%,#e9274f44,transparent 30%),linear-gradient(120deg,#151521,#29243b);border:1px solid #ffffff22;box-shadow:0 16px 35px #17152220}.transform-stage{border:1px solid #ffffff35;box-shadow:inset 0 0 0 9px #ffffff08}
+.roleplay-panel{background:linear-gradient(135deg,#fff0f4,#f0fbf5);border:1px solid #efd3dd}.roleplay-setup,.roleplay-game{border:1px solid #eee0e4;box-shadow:0 10px 30px #2515250b}.roleplay-choice{background:#fff7f9;border-color:#efdce2}.roleplay-choice:hover{border-color:#e9274f;background:#fff0f4}.roleplay-ending{background:linear-gradient(120deg,#fff3d2,#fff8e8);border:1px solid #f0dfb3}
+.rewards-panel{background:radial-gradient(circle at 95% 10%,#62d6a022,transparent 25%),linear-gradient(135deg,#fff6dc,#fff0f5 55%,#effaf4);border:1px solid #ecdce1}.reward-balance,.reward-card{border-color:#eddee4;box-shadow:0 6px 18px #2b1c2609}.reward-balance{color:#b51d45}.reward-card{border-radius:18px}
+input,select,textarea{accent-color:#e9274f}input:not([type=checkbox]):not([type=radio]),select,textarea{border:1px solid #e7d9df;border-radius:12px;padding:11px 13px;background:#fffdfd;color:#171722}input:focus,select:focus,textarea:focus{outline:3px solid #e9274f22;border-color:#e9274f}
+footer{position:relative;overflow:hidden;background:linear-gradient(110deg,#10131d,#242039 60%,#15342d);color:#fff;padding:42px 22px 35px;text-align:center;border-top:4px solid #e9274f}footer:before{content:"✦   PARIS   ✦   🐞   ✦   🐈‍⬛   ✦";display:block;color:#ff9db1;letter-spacing:.25em;font-weight:900;font-size:12px;margin-bottom:18px}footer p{color:#d8d3e0;max-width:700px;margin:18px auto 0;line-height:1.7}
+/* A small responsive polish */
+@media(max-width:760px){.hero-inner{grid-template-columns:1fr;padding-top:55px;padding-bottom:55px;text-align:center}.hero p{margin-inline:auto}.actions{justify-content:center}.hero-art{min-height:250px}.orbit{width:min(260px,72vw)}.section:before{left:-10px;right:-10px}.section-head{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.reward-grid{grid-template-columns:1fr 1fr}.nav{align-items:flex-start;flex-direction:column}.nav nav{justify-content:flex-start}.topbar:after{font-size:8px}}
+@media(max-width:480px){main{padding-left:16px;padding-right:16px}.grid,.magic-row,.reward-grid{grid-template-columns:1fr}.transform-box{grid-template-columns:1fr}.transform-stage{margin:auto}.brand{font-size:14px}nav button{font-size:12px;padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* MULTI-PAGE NAVIGATION: one dedicated view per top navigation button */
+[hidden]{display:none!important}
+main > .section{animation:page-arrive .28s ease both}
+.hero[hidden]{display:none!important}
+nav button{white-space:nowrap}
+@keyframes page-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){main > .section{animation:none}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="nav">
+  <div class="brand"><span class="brand-mark">🐞</span> MIRACULOUS WORLD</div>
+  <nav aria-label="Main navigation">
+    <button class="active" data-target="home">Home</button><button data-target="heroes">Heroes</button><button data-target="identities">Identity DB</button><button data-target="magic">Magic</button><button data-target="episodes">Seasons</button><button data-target="watch">Watch</button><button data-target="villains">Villains</button><button data-target="theories">Theories</button><button data-target="roleplay">Roleplay</button><button data-target="rewards">Daily Rewards</button><button data-target="kwamis">Kwami Friends</button><button data-target="missions">Missions</button><button data-target="collection">Collection</button><button data-target="creator">Costume Lab</button><button data-target="team">Team Builder</button><button data-target="achievements">Trophies</button><button data-target="quiz">Quiz</button><button data-target="paris">Paris</button><button data-target="paris-life">Paris Life</button>
+  </nav>
+</div></header>
+<section class="hero" id="home"><div class="hero-inner">
+  <div><div class="eyebrow">A fan-made Paris adventure</div><h1>Two heroes.<br><span>One amazing</span><br>world.</h1>
+  <p>Step into the world of Ladybug and Cat Noir. Meet the heroes, discover magical jewels, explore Paris, and see how well you know the series.</p>
+  <div class="actions"><button class="btn" onclick="go('heroes')">Meet the heroes</button><button class="btn secondary" onclick="go('quiz')">Take the quiz ✦</button></div></div>
+  <div class="hero-art"><div class="orbit"><div class="duo">🐞 🐈‍⬛</div><span class="float f1">✨</span><span class="float f2">💚</span><span class="float f3">❤️</span></div></div>
+</div></section>
+<main>
+<section class="section" id="heroes"><div class="section-head"><div><div class="kicker">The protectors of Paris</div><h2>Meet the heroes</h2></div><p class="sub">Get to know the people behind the masks. Tap a secret-identity button when you're ready for a reveal.</p></div>
+<div class="grid">
+ <article class="card"><div class="avatar">🐞</div><h3>Ladybug</h3><p>Quick-thinking, creative, and determined to protect Paris. Her Lucky Charm helps her find a clever way forward.</p><span class="tag">Creation</span><div class="identity" id="id-ladybug" hidden><strong>Secret identity:</strong> Marinette Dupain-Cheng</div><button class="reveal" onclick="reveal('id-ladybug',this)">Reveal secret identity ↓</button></article>
+ <article class="card"><div class="avatar cat">🐈‍⬛</div><h3>Cat Noir</h3><p>A playful and brave hero who stands beside Ladybug. His Cataclysm is a powerful ability that must be used carefully.</p><span class="tag green">Destruction</span><div class="identity" id="id-cat" hidden><strong>Secret identity:</strong> Adrien Agreste</div><button class="reveal" onclick="reveal('id-cat',this)">Reveal secret identity ↓</button></article>
+ <article class="card"><div class="avatar" style="background:linear-gradient(135deg,#e8e0ff,#f8f4ff)">🦊</div><h3>Rena Rouge</h3><p>A clever ally who uses illusion and quick thinking to help protect the city.</p><span class="tag dark">Illusion</span><div class="identity" id="id-rena" hidden><strong>Secret identity:</strong> Alya Césaire</div><button class="reveal" onclick="reveal('id-rena',this)">Reveal secret identity ↓</button></article>
+ <article class="card"><div class="avatar" style="background:linear-gradient(135deg,#d8f1ff,#f2fbff)">🐢</div><h3>Carapace</h3><p>A loyal and dependable hero whose shield creates a powerful protective barrier.</p><span class="tag green">Protection</span><div class="identity" id="id-cara" hidden><strong>Secret identity:</strong> Nino Lahiffe</div><button class="reveal" onclick="reveal('id-cara',this)">Reveal secret identity ↓</button></article>
+ <article class="card"><div class="avatar" style="background:linear-gradient(135deg,#fff0a8,#fff9df)">🐝</div><h3>Queen Bee</h3><p>A bold hero whose Venom power can temporarily immobilize a target.</p><span class="tag">Action</span><div class="identity" id="id-bee" hidden><strong>Secret identity:</strong> Chloé Bourgeois</div><button class="reveal" onclick="reveal('id-bee',this)">Reveal secret identity ↓</button></article>
+ <article class="card"><div class="avatar" style="background:linear-gradient(135deg,#f9e1ee,#fff4f8)">🐝</div><h3>Vesperia</h3><p>A kind and courageous hero who carries the Bee Miraculous with responsibility.</p><span class="tag">Action</span><div class="identity" id="id-vesp" hidden><strong>Secret identity:</strong> Zoé Lee</div><button class="reveal" onclick="reveal('id-vesp',this)">Reveal secret identity ↓</button></article>
+ <article class="card"><div class="avatar" style="background:linear-gradient(135deg,#e3e4ff,#f7f6ff)">🐴</div><h3>Pegasus</h3><p>A clever strategist who can open portals with his Voyage power.</p><span class="tag dark">Migration</span><div class="identity" id="id-peg" hidden><strong>Secret identity:</strong> Max Kanté</div><button class="reveal" onclick="reveal('id-peg',this)">Reveal secret identity ↓</button></article>
+ <article class="card"><div class="avatar" style="background:linear-gradient(135deg,#fff0c9,#fffaf0)">🐒</div><h3>King Monkey</h3><p>An energetic hero whose power can disrupt an opponent's special ability.</p><span class="tag">Derision</span><div class="identity" id="id-monkey" hidden><strong>Secret identity:</strong> Kim Ature</div><button class="reveal" onclick="reveal('id-monkey',this)">Reveal secret identity ↓</button></article>
+ <article class="card"><div class="avatar" style="background:linear-gradient(135deg,#f4d9f5,#fff4ff)">🐅</div><h3>Purple Tigress</h3><p>A determined hero with the powerful Clout ability.</p><span class="tag dark">Exaltation</span><div class="identity" id="id-tigress" hidden><strong>Secret identity:</strong> Juleka Couffaine</div><button class="reveal" onclick="reveal('id-tigress',this)">Reveal secret identity ↓</button></article>
+ <article class="card"><div class="avatar" style="background:linear-gradient(135deg,#ffdce8,#fff3f7)">🐷</div><h3>Pigella</h3><p>A gentle and hopeful hero whose Gift power shows someone a treasured happy memory.</p><span class="tag">Jubilation</span><div class="identity" id="id-pig" hidden><strong>Secret identity:</strong> Rose Lavillant</div><button class="reveal" onclick="reveal('id-pig',this)">Reveal secret identity ↓</button></article>
+ <article class="card"><div class="avatar" style="background:linear-gradient(135deg,#d9f0ff,#f3fbff)">🐉</div><h3>Ryuko</h3><p>A focused and disciplined hero who can transform into the elements of wind, water, and lightning.</p><span class="tag green">Perfection</span><div class="identity" id="id-ryuko" hidden><strong>Secret identity:</strong> Kagami Tsurugi</div><button class="reveal" onclick="reveal('id-ryuko',this)">Reveal secret identity ↓</button></article>
+ <article class="card"><div class="avatar" style="background:linear-gradient(135deg,#e2f6d9,#f7fff2)">🐰</div><h3>Bunnyx</h3><p>A time-traveling hero who helps protect the timeline using the Burrow.</p><span class="tag dark">Evolution</span><div class="identity" id="id-bunny" hidden><strong>Secret identity:</strong> Alix Kubdel</div><button class="reveal" onclick="reveal('id-bunny',this)">Reveal secret identity ↓</button></article>
+ <article class="card"><div class="avatar" style="background:linear-gradient(135deg,#ffe1c9,#fff7ef)">🐶</div><h3>Miss Hound</h3><p>A resourceful hero whose Fetch power can retrieve an object marked by her ball.</p><span class="tag">Adoration</span><div class="identity" id="id-hound" hidden><strong>Secret identity:</strong> Sabrina Raincomprix</div><button class="reveal" onclick="reveal('id-hound',this)">Reveal secret identity ↓</button></article>
+</div></section>
+<section class="section" id="identities"><div class="section-head"><div><div class="kicker">Behind every mask</div><h2>Secret Identity Database</h2></div><p class="sub">Search the hero files by hero name, civilian identity, or power. Reveal each identity when you are ready.</p></div>
+<div class="card"><label for="identity-search"><strong>Search the database</strong></label><input id="identity-search" type="search" placeholder="Try Ladybug, Marinette, Creation..." oninput="renderIdentityDatabase()" style="width:100%;margin-top:8px"><div class="grid" id="identity-results" style="margin-top:16px"></div><p class="reward-note" id="identity-count">Hero files loading...</p></div></section>
+<section class="section" id="magic"><div class="section-head"><div><div class="kicker">Tiny magical companions</div><h2>Miraculouses & Kwamis</h2></div><p class="sub">Explore a few of the magical jewels and kwamis from the Miraculous universe.</p></div>
+<div class="magic-row">
+ <article class="card magic"><div class="emoji">🐞</div><div><h3>Tikki</h3><p>Kwami of Creation. Linked to the Ladybug Miraculous earrings.</p><span class="tag">Lucky Charm</span></div></article>
+ <article class="card magic"><div class="emoji">🐈‍⬛</div><div><h3>Plagg</h3><p>Kwami of Destruction. Linked to the Cat Miraculous ring.</p><span class="tag green">Cataclysm</span></div></article>
+ <article class="card magic"><div class="emoji">🦊</div><div><h3>Trixx</h3><p>Kwami associated with the Fox Miraculous and the power of illusion.</p><span class="tag dark">Mirage</span></div></article>
+ <article class="card magic"><div class="emoji">🐢</div><div><h3>Wayzz</h3><p>Kwami associated with the Turtle Miraculous and protection.</p><span class="tag green">Shell-ter</span></div></article>
+</div>
+</section>
+<section class="section" id="transform"><div class="section-head"><div><div class="kicker">Power up</div><h2>Transformation station</h2></div></div>
+<div class="transform-box"><div><div class="eyebrow">Choose your hero moment</div><h3 id="transform-title">Ready to transform?</h3><p id="transform-copy">Tap the button to start a little fan-made transformation effect.</p><button class="btn" onclick="transform()">Transform! ✨</button></div><div class="transform-stage" id="transform-stage">🐞</div></div>
+</section>
+<section class="section" id="episodes"><div class="section-head"><div><div class="kicker">The story so far</div><h2>Seasons & episodes</h2></div><p class="sub">A simple season hub. This fan site doesn't host episodes or video.</p></div>
+<div class="season-summaries">
+ <article class="season-summary"><div class="season-number">SEASON 1</div><h3>How it all begins</h3><p>Marinette and Adrien become Ladybug and Cat Noir and learn to work together to protect Paris from Hawk Moth's akumatized villains.</p><p class="season-purpose"><strong>Main purpose:</strong> Introduce the heroes, their Miraculouses, their kwamis, and the secret-identity challenge.</p></article>
+ <article class="season-summary"><div class="season-number">SEASON 2</div><h3>New allies and old secrets</h3><p>Ladybug and Cat Noir discover more about the Miraculous world. New heroes join the fight, while Master Fu reveals more about his role as Guardian.</p><p class="season-purpose"><strong>Main purpose:</strong> Expand the team and uncover the history and responsibilities behind the Miraculouses.</p></article>
+ <article class="season-summary"><div class="season-number">SEASON 3</div><h3>Trust, choices, and consequences</h3><p>The heroes face tougher challenges as Hawk Moth gains a powerful ally. Marinette takes on greater responsibilities, and the Guardian's secrets become more important.</p><p class="season-purpose"><strong>Main purpose:</strong> Test the heroes' trust and choices, and show the cost of protecting the Miraculous secrets.</p></article>
+ <article class="season-summary"><div class="season-number">SEASON 4</div><h3>A new Guardian's burden</h3><p>As the new Guardian, Ladybug must protect the Miracle Box while facing an increasingly dangerous enemy. The heroes and their friendships are pushed to their limits.</p><p class="season-purpose"><strong>Main purpose:</strong> Explore Ladybug's leadership, the pressure of being Guardian, and the struggle to keep the Miraculouses safe.</p></article>
+ <article class="season-summary"><div class="season-number">SEASON 5</div><h3>The battle for the Miraculouses</h3><p>With Monarch pursuing the power of the Miraculouses, Ladybug and Cat Noir face a major fight that challenges what they believe, what they know, and how much they can trust each other.</p><p class="season-purpose"><strong>Main purpose:</strong> Bring the central Miraculous conflict to a turning point and change the heroes' world.</p></article>
+ <article class="season-summary"><div class="season-number">SEASON 6</div><h3>A changed Paris, a new threat</h3><p>Paris enters a new chapter with a refreshed, more eco-friendly look. Ladybug and Cat Noir face a new enemy while Marinette and Adrien grow closer in their everyday lives—but important secrets still stand between them.</p><p class="season-purpose"><strong>Main purpose:</strong> Begin a new era for the heroes, introduce a new major threat, and explore how their changing lives affect their partnership.</p></article>
+ <article class="season-summary"><div class="season-number">SEASON 7</div><h3>New powers and bigger consequences</h3><p>Ladybug's decisions begin to have greater effects on both her personal life and her responsibilities as Guardian. Changing friendships and relationships make protecting Paris more complicated, while new powers and enemies raise the stakes.</p><p class="season-purpose"><strong>Main purpose:</strong> Show Ladybug facing the consequences of her choices while the team adapts to new powers, new enemies, and a changing world.</p></article>
+</div><p class="sub" style="margin-top:15px">These are spoiler-light, fan-written overviews based on official season descriptions. They focus on each season's central direction rather than listing every episode.</p>
+</section>
+<section class="section" id="watch"><div class="section-head"><div><div class="kicker">Catch the clues yourself</div><h2>Watch episodes</h2></div><p class="sub">Find licensed ways to watch, then come back and share what you noticed.</p></div>
+<div class="watch-panel">
+ <div class="watch-intro"><div class="watch-symbol">▶</div><div><h3>Find a Miraculous episode</h3><p>Choose a season and optionally enter an episode title or number. We'll open a search for legal streaming options in your region.</p></div></div>
+ <div class="watch-controls"><label for="watch-season">Season</label><select id="watch-season"><option value="1">Season 1</option><option value="2">Season 2</option><option value="3">Season 3</option><option value="4">Season 4</option><option value="5">Season 5</option><option value="6">Season 6</option><option value="7">Season 7</option></select>
+ <label for="watch-episode">Episode title or number (optional)</label><input id="watch-episode" type="text" maxlength="90" placeholder="e.g. Origins, episode 12, or a title you remember">
+ <button class="btn" type="button" onclick="findWatchOptions()">Find legal watch options ↗</button></div>
+ <div class="watch-links"><a href="https://www.justwatch.com/us/search?q=Miraculous%20Tales%20of%20Ladybug%20and%20Cat%20Noir" target="_blank" rel="noopener noreferrer">Search Miraculous on JustWatch (US) ↗</a><span>Streaming availability can change by country and date.</span></div>
+ <div class="free-finder" style="margin-top:18px;padding:18px;border:1px solid #e7d5e2;border-radius:17px;background:linear-gradient(135deg,#fff,#fff3f7)">
+  <div class="kicker">Free Watch Finder</div><h3 style="margin:5px 0 7px">Looking for a free episode? 🐞</h3>
+  <p class="sub" style="margin:0 0 14px">Search for free, officially uploaded episodes and check current streaming offers. Free availability depends on your region and can change.</p>
+  <div class="actions" style="margin:0;display:flex;flex-wrap:wrap;gap:9px">
+   <button class="btn" type="button" onclick="findFreeYouTube()">Search YouTube for official uploads ↗</button>
+   <button class="btn secondary" type="button" onclick="findFreeJustWatch()">Check free streaming offers ↗</button>
+  </div>
+  <p class="watch-note">On YouTube, choose uploads from the verified official Miraculous channel or an authorized broadcaster. Avoid unofficial reuploads and sites asking you to download unknown files.</p>
+ </div>
+ <div class="watch-progress" style="margin-top:16px;padding:16px;background:#fff;border:1px solid #eee5ee;border-radius:15px">
+  <strong>📺 My Watch Progress</strong><p class="sub" style="margin:5px 0 10px">Keep a personal list on this device. Enter an episode above, then mark it watched.</p>
+  <button class="btn secondary" type="button" onclick="markEpisodeWatched()">✓ Mark this episode watched</button>
+  <p id="watch-progress-count" class="watch-note" aria-live="polite">No episodes marked yet.</p><ul id="watch-progress-list" style="margin:8px 0 0;padding-left:20px;font-size:13px"></ul>
+ </div>
+ <div class="watch-discuss"><div><strong>Finished watching?</strong><p>Head straight to the fan theory board and connect your idea to the episode you just watched.</p></div><button class="btn secondary" type="button" onclick="startEpisodeTheory()">Discuss an episode ✍️</button></div>
+ <p class="watch-note">Miraculous World does not host, stream, or download episodes. Watch links lead to third-party availability searches; use official or licensed services and follow their age and account rules.</p>
+</div></section>
+<section class="section" id="villains"><div class="section-head"><div><div class="kicker">Watch out, Paris</div><h2>Villain database</h2></div></div>
+<div class="grid">
+ <article class="card"><div class="avatar villain">🦋</div><h3>Hawk Moth / Shadow Moth / Monarch</h3><p>Uses akumas and later megakumas to empower people, sometimes combining powers or creating more dangerous versions.</p><span class="tag dark">Butterfly Miraculous</span></article>
+ <article class="card"><div class="avatar villain">🦚</div><h3>Mayura</h3><p>Uses the Peacock Miraculous to create sentimonsters from emotions.</p><span class="tag dark">Peacock Miraculous</span></article>
+</div>
+<div class="section-head" style="margin-top:30px"><div><div class="kicker">Akuma files</div><h2>Akumatized people & their abilities</h2></div><p class="sub">Explore familiar villains, what their powers do, and how often their civilian identities have been akumatized.</p></div>
+<div class="akuma-grid">
+ <article class="akuma-card"><div class="akuma-top"><span class="akuma-emoji">🕊️</span><span class="akuma-count">73+ times</span></div><h3>Mr. Pigeon</h3><p class="akuma-person">Xavier Ramier</p><p>Controls pigeons, uses them to carry people or objects, and in a later version can turn people into pigeon-like minions.</p><span class="tag">Pigeon control</span></article>
+ <article class="akuma-card"><div class="akuma-top"><span class="akuma-emoji">📱</span><span class="akuma-count">4 as Lady Wifi</span></div><h3>Lady Wifi</h3><p class="akuma-person">Alya Césaire</p><p>Uses her phone to trap people in frozen time, teleport through screens, and interfere with technology.</p><span class="tag">Tech & time freeze</span></article>
+ <article class="akuma-card"><div class="akuma-top"><span class="akuma-emoji">🐝</span><span class="akuma-count">10 times</span></div><h3>Chloé's villain forms</h3><p class="akuma-person">Chloé Bourgeois</p><p>Her different forms have included Queen Wasp, Miracle Queen, Queen Banana, Penalteam, Sole Destroyer, and Queen Mayor, with powers such as controlling wasps, turning people into bananas, and creating dangerous sports challenges.</p><span class="tag">Multiple powers</span></article>
+ <article class="akuma-card"><div class="akuma-top"><span class="akuma-emoji">🦊</span><span class="akuma-count">9 times total</span></div><h3>Volpina & other forms</h3><p class="akuma-person">Lila Rossi / Cerise</p><p>Volpina creates convincing illusions with a flute. Her other forms use deception, disguise, and tracking-related abilities.</p><span class="tag">Illusions & deception</span></article>
+ <article class="akuma-card"><div class="akuma-top"><span class="akuma-emoji">🐉</span><span class="akuma-count">6 times</span></div><h3>Riposte / Oni-Chan / Ryukomori</h3><p class="akuma-person">Kagami Tsurugi</p><p>Her forms have used sword-based attacks, teleportation through images, and a powerful dragon-like storm form.</p><span class="tag">Sword & dragon powers</span></article>
+ <article class="akuma-card"><div class="akuma-top"><span class="akuma-emoji">🪞</span><span class="akuma-count">5 on-screen times</span></div><h3>Reflekta</h3><p class="akuma-person">Juleka Couffaine</p><p>Fires a beam that transforms people into copies of herself.</p><span class="tag">Transformation beam</span></article>
+ <article class="akuma-card"><div class="akuma-top"><span class="akuma-emoji">🌪️</span><span class="akuma-count">4 recorded times</span></div><h3>Stormy Weather</h3><p class="akuma-person">Aurore Beauréal</p><p>Controls the weather, creating storms, strong winds, lightning, and icy conditions.</p><span class="tag">Weather control</span></article>
+ <article class="akuma-card"><div class="akuma-top"><span class="akuma-emoji">🎮</span><span class="akuma-count">4 recorded times</span></div><h3>Gamer</h3><p class="akuma-person">Max Kanté</p><p>Turns the city into a video-game-like arena and uses game mechanics to challenge opponents.</p><span class="tag">Video-game powers</span></article>
+ <article class="akuma-card"><div class="akuma-top"><span class="akuma-emoji">🧟</span><span class="akuma-count">3 recorded times</span></div><h3>Horrificator</h3><p class="akuma-person">Mylène Haprèle</p><p>Grows larger and stronger by absorbing other people's fear, and can shoot sticky slime.</p><span class="tag">Fear & growth</span></article>
+ <article class="akuma-card"><div class="akuma-top"><span class="akuma-emoji">🎤</span><span class="akuma-count">3 recorded times</span></div><h3>The Mime</h3><p class="akuma-person">Fred Haprèle</p><p>Can make invisible objects and actions become real through mime gestures.</p><span class="tag">Invisible creations</span></article>
+ <article class="akuma-card"><div class="akuma-top"><span class="akuma-emoji">🛡️</span><span class="akuma-count">6 recorded times</span></div><h3>Rogercop</h3><p class="akuma-person">Officer Roger Raincomprix</p><p>Uses a powerful police shield and can command people to obey his version of the law.</p><span class="tag">Law & shield powers</span></article>
+ <article class="akuma-card"><div class="akuma-top"><span class="akuma-emoji">⛸️</span><span class="akuma-count">6 recorded times</span></div><h3>Frozer</h3><p class="akuma-person">Philippe</p><p>Skates at incredible speed and freezes surfaces and objects with icy attacks.</p><span class="tag">Ice powers</span></article>
+ <article class="akuma-card"><div class="akuma-top"><span class="akuma-emoji">🎸</span><span class="akuma-count">5 recorded times</span></div><h3>Guitar Villain</h3><p class="akuma-person">Jagged Stone</p><p>Uses powerful sound waves and music-based attacks from his guitar.</p><span class="tag">Sound waves</span></article>
+ <article class="akuma-card"><div class="akuma-top"><span class="akuma-emoji">🌹</span><span class="akuma-count">3 recorded times</span></div><h3>Princess Fragrance</h3><p class="akuma-person">Rose Lavillant</p><p>Shoots perfume with different effects that can influence or control people.</p><span class="tag">Perfume effects</span></article>
+ <article class="akuma-card"><div class="akuma-top"><span class="akuma-emoji">⏳</span><span class="akuma-count">4 recorded times</span></div><h3>Timebreaker</h3><p class="akuma-person">Alix Kubdel</p><p>Steals energy by touching people, then uses it to travel back through time.</p><span class="tag">Time travel</span></article>
+ <article class="akuma-card"><div class="akuma-top"><span class="akuma-emoji">💘</span><span class="akuma-count">3 recorded times</span></div><h3>Dark Cupid</h3><p class="akuma-person">Kim Ature</p><p>Shoots arrows that turn feelings of love into anger and hostility.</p><span class="tag">Emotion-changing arrows</span></article>
+ <article class="akuma-card"><div class="akuma-top"><span class="akuma-emoji">🧊</span><span class="akuma-count">2+ times</span></div><h3>Glaciator</h3><p class="akuma-person">André the ice-cream maker</p><p>Turns people into ice-cream sculptures and can freeze targets with his frozen treats.</p><span class="tag">Ice & freezing</span></article>
+ <article class="akuma-card"><div class="akuma-top"><span class="akuma-emoji">🗡️</span><span class="akuma-count">2+ times</span></div><h3>Darkblade</h3><p class="akuma-person">Armand D'Argencourt</p><p>Turns people into loyal knights and uses his sword to command and transform objects.</p><span class="tag">Knight transformation</span></article>
+ <article class="akuma-card"><div class="akuma-top"><span class="akuma-emoji">🎭</span><span class="akuma-count">2+ times</span></div><h3>Puppeteer</h3><p class="akuma-person">Manon Chamack</p><p>Controls dolls that resemble real people; a later form can bring wax figures to life.</p><span class="tag">Puppet control</span></article>
+ <article class="akuma-card"><div class="akuma-top"><span class="akuma-emoji">🐊</span><span class="akuma-count">1 known time</span></div><h3>Animan</h3><p class="akuma-person">Otis Césaire</p><p>Can transform into different animals, including large and extinct species.</p><span class="tag">Animal transformation</span></article>
+ <article class="akuma-card"><div class="akuma-top"><span class="akuma-emoji">🏺</span><span class="akuma-count">3 recorded times</span></div><h3>Pharaoh</h3><p class="akuma-person">Jalil Kubdel</p><p>Calls on powers inspired by Egyptian gods, including time-related abilities and mummy minions.</p><span class="tag">Ancient god powers</span></article>
+ <article class="akuma-card"><div class="akuma-top"><span class="akuma-emoji">🦚</span><span class="akuma-count">2+ times</span></div><h3>Catalyst</h3><p class="akuma-person">Nathalie Sancoeur</p><p>Enhances the powers of other villains, making them much stronger.</p><span class="tag">Power enhancement</span></article>
+ <article class="akuma-card"><div class="akuma-top"><span class="akuma-emoji">🧸</span><span class="akuma-count">1 known time</span></div><h3>Despair Bear</h3><p class="akuma-person">Jean</p><p>Uses a touch to make people obey his commands and follow his instructions.</p><span class="tag">Compulsion</span></article>
+ <article class="akuma-card"><div class="akuma-top"><span class="akuma-emoji">🎬</span><span class="akuma-count">1 known time</span></div><h3>Frightningale</h3><p class="akuma-person">Clara Nightingale</p><p>Uses song and dance to turn people into performers who must follow the music's rules.</p><span class="tag">Musical transformation</span></article>
+</div>
+<p class="akuma-note">Count guide: these are documented counts or minimum known counts, mainly from the show's tracking references through Season 5. Some totals include off-screen re-akumatizations; “+” means the exact total is not fully clear. A character can return in a different villain form, so the count is for the civilian person, not just one costume. Newer seasons may add more.</p>
+</section>
+
+<section class="section" id="theories"><div class="section-head"><div><div class="kicker">The fandom detective board</div><h2>Fan theories & thoughts</h2></div><p class="sub">Share a theory, make a prediction, or explore what other fans are wondering about!</p></div>
+<form class="theory-form" id="theory-form">
+ <h3>✍️ Add your theory</h3>
+ <label for="theory-name">Your display name</label><input id="theory-name" maxlength="24" placeholder="e.g. BugabooFan" required>
+ <label for="theory-title">Theory title</label><input id="theory-title" maxlength="70" placeholder="What if...?" required>
+ <label for="theory-topic">Theory category</label><select id="theory-topic"><option>Character theory</option><option>Secret identity theory</option><option>Kwami / Miraculous theory</option><option>Villain theory</option><option>Future episode prediction</option><option>Episode discussion</option><option>Other</option></select>
+ <label for="theory-body">Your thoughts</label><textarea id="theory-body" maxlength="1200" placeholder="Tell everyone what you think and why..." required></textarea>
+ <button class="btn" type="submit">Post my theory ✨</button>
+ <p class="theory-note">Prototype note: posts are saved only in this browser on this device. They are not visible to other visitors yet. A shared online community needs a secure database and moderation.</p>
+</form>
+<div class="section-head"><h3>Community theories</h3><span class="tag dark" id="theory-count">0 theories</span></div>
+<div class="theory-list" id="theory-list" aria-live="polite"><div class="empty-theories">No theories posted yet. Be the first to start a discussion!</div></div>
+</section>
+
+<section class="section" id="rewards"><div class="section-head"><div><div class="kicker">Come back and power up</div><h2>Daily Rewards & Power Shop</h2></div><p class="sub">Check in once a day to earn Miraculous Stars, build a streak, and unlock special roleplay power boosts.</p></div>
+<div class="rewards-panel"><div class="reward-top"><div><h3>🌟 Your daily hero check-in</h3><p style="margin:5px 0;color:#655b70">A little daily sparkle earns rewards for your next adventure.</p></div><div class="reward-balance">🌟 <span id="star-balance">0</span> Stars</div></div><div class="reward-streak" id="reward-streak">Your streak: 0 days</div><button class="btn" id="claim-daily" type="button" onclick="claimDailyReward()">Claim today's reward (+25 ⭐)</button><div class="reward-grid">
+ <article class="reward-card"><div style="font-size:28px">🍀</div><h3>Lucky Boost</h3><p>Start your next roleplay with an extra Lucky Charm moment.</p><strong>50 Stars</strong><br><button class="btn secondary" type="button" onclick="buyPower('lucky')">Unlock boost</button></article>
+ <article class="reward-card"><div style="font-size:28px">🛡️</div><h3>Guardian Shield</h3><p>Add a one-time protective shield moment to a roleplay scene.</p><strong>75 Stars</strong><br><button class="btn secondary" type="button" onclick="buyPower('shield')">Unlock boost</button></article>
+ <article class="reward-card"><div style="font-size:28px">✨</div><h3>Ultimate Spark</h3><p>Unlock a special dramatic power-up ending in your roleplay.</p><strong>120 Stars</strong><br><button class="btn secondary" type="button" onclick="buyPower('ultimate')">Unlock boost</button></article>
+ </div><div class="reward-note" id="owned-powers">Unlocked boosts: none yet.</div><p class="reward-note">Rewards are fan-made game points saved in this browser on this device. They have no real-world value and do not unlock powers in the official show.</p></div></section>
+
+<section class="section" id="roleplay"><div class="section-head"><div><div class="kicker">Your story, your Miraculous</div><h2>Roleplay Center</h2></div><p class="sub">Choose a Miraculous, create your hero, and play through an ordinary day that turns into a Paris adventure.</p></div>
+<div class="roleplay-panel">
+ <div class="roleplay-setup" id="roleplay-setup">
+  <h3>✨ Create your hero</h3>
+  <label for="rp-name">Your hero name</label><input id="rp-name" maxlength="28" placeholder="What should people call you?">
+  <label for="rp-miraculous">Choose your Miraculous</label>
+  <select id="rp-miraculous">
+   <option value="ladybug">Ladybug — Creation (Tikki)</option><option value="cat">Cat — Destruction (Plagg)</option><option value="fox">Fox — Illusion (Trixx)</option><option value="turtle">Turtle — Protection (Wayzz)</option><option value="bee">Bee — Action (Pollen)</option><option value="mouse">Mouse — Multiplication (Mullo)</option><option value="ox">Ox — Determination (Stompp)</option><option value="tiger">Tiger — Exaltation (Roaar)</option><option value="rabbit">Rabbit — Evolution (Fluff)</option><option value="dragon">Dragon — Perfection (Longg)</option><option value="snake">Snake — Intuition (Sass)</option><option value="horse">Horse — Migration (Kaalki)</option><option value="monkey">Monkey — Derision (Xuppu)</option><option value="rooster">Rooster — Pretension (Orikko)</option><option value="dog">Dog — Adoration (Barkk)</option><option value="pig">Pig — Jubilation (Daizzi)</option><option value="goat">Goat — Passion (Ziggy)</option></select>
+  <label for="rp-day">What kind of day are you having?</label>
+  <select id="rp-day"><option value="school">A school day that gets surprising</option><option value="weekend">A weekend around Paris</option><option value="help">A day helping someone in need</option></select>
+  <button class="btn" type="button" onclick="startRoleplay()">Start my day ✨</button>
+ </div>
+ <div class="roleplay-game" id="roleplay-game" hidden>
+  <div class="roleplay-status"><span id="rp-day-label">Your adventure</span><span id="rp-step-label">Scene 1 of 4</span></div>
+  <div class="roleplay-art" id="rp-art">🌇</div><h3 id="rp-scene-title">A new day in Paris</h3><p id="rp-scene-text"></p><div class="roleplay-choices" id="rp-choices"></div>
+  <div class="roleplay-ending" id="rp-ending" hidden></div>
+  <button class="btn secondary" type="button" id="rp-restart" onclick="resetRoleplay()">Choose another Miraculous</button>
+ </div>
+ <p class="roleplay-disclaimer">Fan-made interactive story. Your choices change the scenes and ending. This demo runs in your browser; it does not create a public multiplayer roleplay room.</p>
+</div></section>
+\n
+<section class="section" id="creator"><div class="section-head"><div><div class="kicker">Design your hero look</div><h2>Hero Costume Creator</h2></div><p class="sub">Mix colors and accessories to make a fan-made hero design.</p></div><div class="card"><div class="avatar" id="costume-preview">🐞✨</div><div class="grid"><div><label>Hero name</label><input id="costume-name" maxlength="24" placeholder="Your hero name"></div><div><label>Main color</label><select id="costume-color"><option value="#ef4265">Ladybug red</option><option value="#25233b">Midnight black</option><option value="#388b67">Emerald green</option><option value="#4976c9">Sky blue</option><option value="#8c61b8">Royal purple</option><option value="#e5ad36">Golden yellow</option></select></div><div><label>Suit style</label><select id="costume-style"><option>Classic suit</option><option>Armored hero</option><option>Cosmic hero</option><option>Stealth suit</option></select></div><div><label>Accessory</label><select id="costume-accessory"><option>✨ Sparkle mask</option><option>🪽 Energy wings</option><option>🧣 Hero scarf</option><option>⭐ Star emblem</option></select></div></div><button class="btn" onclick="saveCostume()">Save my design</button><p id="costume-saved" class="reward-note">Your design is saved only in this browser.</p></div></section>
+<section class="section" id="kwamis"><div class="section-head"><div><div class="kicker">Make a magical friend</div><h2>Kwami Friendship Center</h2></div><p class="sub">Meet kwamis, hear original browser-generated voice lines, and build friendship points.</p></div><div class="grid" id="kwami-cards"></div><p class="reward-note">Voice note: these are original synthesized browser voices, not recordings or imitations of the show's voice actors. Voice availability depends on your browser and device.</p></section>
+<section class="section" id="missions"><div class="section-head"><div><div class="kicker">Paris needs your help</div><h2>Paris Missions</h2></div><p class="sub">Choose a mission, solve a clue, and earn Miraculous Stars. Missions are fictional, friendly challenges.</p></div><div class="grid" id="mission-list"></div><p class="reward-note" id="mission-status">Complete missions to earn Stars.</p></section>
+<section class="section" id="collection"><div class="section-head"><div><div class="kicker">Your magical discoveries</div><h2>Miraculous Collection Book</h2></div><p class="sub">Your collection fills as you explore and complete missions.</p></div><div class="grid" id="collection-list"></div></section>
+<section class="section" id="team"><div class="section-head"><div><div class="kicker">Heroes work better together</div><h2>Team Builder</h2></div><p class="sub">Choose up to three heroes and see how their abilities complement each other.</p></div><div class="card"><div class="grid"><label><input type="checkbox" class="team-pick" value="Ladybug — Creation" checked> 🐞 Ladybug — Creation</label><label><input type="checkbox" class="team-pick" value="Cat Noir — Destruction"> 🐈‍⬛ Cat Noir — Destruction</label><label><input type="checkbox" class="team-pick" value="Rena Rouge — Illusion"> 🦊 Rena Rouge — Illusion</label><label><input type="checkbox" class="team-pick" value="Carapace — Protection"> 🐢 Carapace — Protection</label><label><input type="checkbox" class="team-pick" value="Queen Bee — Action"> 🐝 Queen Bee — Action</label><label><input type="checkbox" class="team-pick" value="Viperion — Intuition"> 🐍 Viperion — Intuition</label></div><button class="btn" onclick="buildTeam()">Build my team</button><div class="identity" id="team-result">Choose your heroes, then build your team.</div></div></section>
+<section class="section" id="achievements"><div class="section-head"><div><div class="kicker">Celebrate your progress</div><h2>Achievements & Trophies</h2></div><p class="sub">Collect trophies for exploring, creating, and completing adventures.</p></div><div class="grid" id="trophy-list"></div></section>
+
+<section class="section" id="quiz"><div class="section-head"><div><div class="kicker">Test your knowledge</div><h2>Miraculous mini quiz</h2></div></div>
+<div class="quiz"><div class="kicker">Question 1 of 15</div><h3 id="question">Which kwami is connected to the Ladybug Miraculous?</h3><div class="answers" id="answers"></div><button class="btn dark" id="next" onclick="nextQuestion()">Check answer</button><div class="feedback" id="feedback" aria-live="polite"></div></div>
+</section>
+<section class="section" id="paris"><div class="section-head"><div><div class="kicker">City of lights</div><h2>Explore Paris</h2></div><p class="sub">Look around the real city that inspires the show's setting.</p></div>
+<div class="map-wrap"><iframe title="Map of Paris" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=2.285%2C48.845%2C2.365%2C48.875&layer=mapnik&marker=48.8584%2C2.2945"></iframe><div class="map-note">Map centered near the Eiffel Tower. The map needs an internet connection to load.</div></div>
+</section>
+<section class="section" id="paris-life"><div class="section-head"><div><div class="kicker">A day in the city</div><h2>Paris Life Simulator</h2></div><p class="sub">Take a break from hero duties. Choose where to spend your day, meet familiar faces, and make friendly choices around Paris.</p></div>
+<div class="roleplay-panel"><div class="roleplay-setup" id="paris-life-setup"><h3>🌤️ Plan your Paris day</h3><label for="paris-start">Where should your day begin?</label><select id="paris-start"><option value="bakery">The Dupain-Cheng bakery 🥐</option><option value="school">Collège Françoise Dupont 📚</option><option value="park">The park 🌳</option><option value="seine">Along the Seine 🚲</option></select><button class="btn" type="button" onclick="startParisDay()">Start my Paris day</button></div>
+<div class="roleplay-game" id="paris-life-game" hidden><div class="roleplay-status"><span id="pl-location">Paris</span><span id="pl-step">Stop 1 of 3</span></div><div class="roleplay-art" id="pl-art">🌇</div><h3 id="pl-title">A lovely day in Paris</h3><p id="pl-text"></p><div class="roleplay-choices" id="pl-choices"></div><div class="roleplay-ending" id="pl-result" hidden></div><button class="btn secondary" id="pl-restart" type="button" onclick="resetParisDay()">Plan another day</button></div>
+<p class="roleplay-disclaimer">This is a fictional, fan-made slice-of-life activity. Your choices shape a short story; no account or internet connection is needed.</p></div></section>
+<section class="section"><div class="section-head"><div><div class="kicker">Set the mood</div><h2>Music & sound effects</h2></div></div>
+<div class="sound-panel"><div><strong>Miraculous sound studio</strong><p>Optional original electronic tones and chimes. No show soundtrack is included.</p></div><div class="actions" style="margin:0"><button class="btn dark" id="music" onclick="toggleMusic()">♪ Play ambient music</button><button class="btn" onclick="playChime()">✦ Play chime</button></div></div>
+</section>
+</main>
+<footer><div class="brand" style="justify-content:center"><span class="brand-mark">🐞</span> MIRACULOUS WORLD</div><p><small>Unofficial fan-made website. Miraculous™ and its characters belong to their respective rights holders. This project is not affiliated with or endorsed by them.</small></p></footer>
+<script>
+
+function findWatchOptions(){
+ const season=document.getElementById('watch-season').value;
+ const episode=document.getElementById('watch-episode').value.trim();
+ const query='Miraculous Tales of Ladybug and Cat Noir season '+season+(episode?' episode '+episode:'');
+ const url='https://www.justwatch.com/us/search?q='+encodeURIComponent(query);
+ window.open(url,'_blank','noopener,noreferrer');
+}
+function currentWatchQuery(){
+ const season=document.getElementById('watch-season').value;
+ const episode=document.getElementById('watch-episode').value.trim();
+ return 'Miraculous Tales of Ladybug and Cat Noir season '+season+(episode?' episode '+episode:'');
+}
+function findFreeYouTube(){
+ const query=currentWatchQuery()+' official full episode';
+ window.open('https://www.youtube.com/results?search_query='+encodeURIComponent(query),'_blank','noopener,noreferrer');
+}
+function findFreeJustWatch(){
+ const query=currentWatchQuery()+' free';
+ window.open('https://www.justwatch.com/us/search?q='+encodeURIComponent(query),'_blank','noopener,noreferrer');
+}
+function getWatchedEpisodes(){try{return JSON.parse(localStorage.getItem('miraculousWorldWatchedEpisodesV1')||'[]')}catch(e){return []}}
+function renderWatchProgress(){
+ const list=document.getElementById('watch-progress-list');if(!list)return;
+ const watched=getWatchedEpisodes();list.innerHTML='';
+ document.getElementById('watch-progress-count').textContent=watched.length?watched.length+' episode'+(watched.length===1?'':'s')+' marked watched on this device.':'No episodes marked yet.';
+ watched.slice().reverse().forEach(item=>{const li=document.createElement('li');li.textContent=item;list.appendChild(li)});
+}
+function markEpisodeWatched(){
+ const label='Season '+document.getElementById('watch-season').value+(document.getElementById('watch-episode').value.trim()?' — '+document.getElementById('watch-episode').value.trim():' — episode/title not specified');
+ const watched=getWatchedEpisodes();if(!watched.includes(label)){watched.push(label);try{localStorage.setItem('miraculousWorldWatchedEpisodesV1',JSON.stringify(watched))}catch(e){}}
+ renderWatchProgress();
+}
+renderWatchProgress();
+function startEpisodeTheory(){
+ const season=document.getElementById('watch-season').value;
+ const episode=document.getElementById('watch-episode').value.trim();
+ const label='Season '+season+(episode?' — '+episode:'');
+ document.getElementById('theory-topic').value='Episode discussion';
+ document.getElementById('theory-title').value='My thoughts on '+label;
+ document.getElementById('theory-body').focus();
+ go('theories');
+}
+function go(id, updateAddress=true){
+ const hero=document.getElementById('home');
+ const sections=[...document.querySelectorAll('main > .section')];
+ const valid=id==='home'||sections.some(section=>section.id===id);
+ if(!valid) id='home';
+ hero.hidden=id!=='home';
+ sections.forEach(section=>{section.hidden=section.id!==id && !(id==='magic' && section.id==='transform')});
+ document.querySelectorAll('nav button').forEach(button=>button.classList.toggle('active',button.dataset.target===id));
+ document.title=(id==='home'?'Home':(document.querySelector(`nav button[data-target="${id}"]`)?.textContent||id))+' | Miraculous World';
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(updateAddress && history.replaceState) history.replaceState(null,'','#'+id);
+}
+document.querySelectorAll('nav button').forEach(button=>button.addEventListener('click',()=>go(button.dataset.target)));
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)||'home',false));
+go(location.hash.slice(1)||'home',false);
+function reveal(id,button){const el=document.getElementById(id);el.hidden=!el.hidden;button.textContent=el.hidden?'Reveal secret identity ↓':'Hide secret identity ↑'}
+let transformed=false;
+function transform(){const stage=document.getElementById('transform-stage');transformed=!transformed;stage.classList.toggle('active',transformed);stage.textContent=transformed?'✨':'🐞';document.getElementById('transform-title').textContent=transformed?'Power activated!':'Ready to transform?';document.getElementById('transform-copy').textContent=transformed?'A little sparkle for your hero moment.':'Tap the button to start a little fan-made transformation effect.';playChime()}
+const quiz=[
+{q:'Which kwami is connected to the Ladybug Miraculous?',a:['Plagg','Tikki','Trixx','Wayzz'],correct:'Tikki',why:'Tikki is the kwami of Creation.'},
+{q:'What is Cat Noir’s special power called?',a:['Mirage','Shell-ter','Cataclysm','Lucky Charm'],correct:'Cataclysm',why:'Cataclysm is Cat Noir’s destructive power.'},
+{q:'Which city do Ladybug and Cat Noir protect?',a:['London','Paris','New York','Rome'],correct:'Paris',why:'Their adventures take place in Paris, France.'},
+{q:'Who is the kwami of Destruction?',a:['Tikki','Plagg','Nooroo','Pollen'],correct:'Plagg',why:'Plagg is the kwami of Destruction and is connected to the Cat Miraculous.'},
+{q:'What is the name of Alya’s superhero identity?',a:['Queen Bee','Rena Rouge','Vesperia','Multimouse'],correct:'Rena Rouge',why:'Alya becomes Rena Rouge when she uses the Fox Miraculous.'},
+{q:'Which kwami is associated with the Fox Miraculous?',a:['Trixx','Sass','Longg','Daizzi'],correct:'Trixx',why:'Trixx is the kwami of Illusion.'},
+{q:'What is the name of Nino’s superhero identity?',a:['Carapace','King Monkey','Viperion','Pegasus'],correct:'Carapace',why:'Nino becomes Carapace with the Turtle Miraculous.'},
+{q:'Which power creates a protective shell?',a:['Mirage','Shell-ter','Voyage','Second Chance'],correct:'Shell-ter',why:'Shell-ter creates a protective energy shield.'},
+{q:'Which kwami is connected to the Butterfly Miraculous?',a:['Duusu','Nooroo','Pollen','Mullo'],correct:'Nooroo',why:'Nooroo is the kwami of Transmission and is connected to the Butterfly Miraculous.'},
+{q:'What is the name of Marinette’s kwami?',a:['Tikki','Plagg','Trixx','Wayzz'],correct:'Tikki',why:'Tikki accompanies Marinette and is the kwami of Creation.'},
+{q:'Which Miraculous is associated with the power of illusion?',a:['Turtle','Fox','Bee','Mouse'],correct:'Fox',why:'The Fox Miraculous grants the power of illusion through Mirage.'},
+{q:'What is the name of the kwami of the Peacock Miraculous?',a:['Nooroo','Duusu','Kaalki','Xuppu'],correct:'Duusu',why:'Duusu is the kwami of Emotion and is connected to the Peacock Miraculous.'},
+{q:'Which character is known as Ladybug’s partner, Cat Noir?',a:['Adrien Agreste','Nino Lahiffe','Luka Couffaine','Max Kanté'],correct:'Adrien Agreste',why:'Adrien Agreste is Cat Noir.'},
+{q:'Which kwami is connected to the Bee Miraculous?',a:['Pollen','Tikki','Sass','Orikko'],correct:'Pollen',why:'Pollen is the kwami of Action and is connected to the Bee Miraculous.'},
+{q:'What does Ladybug’s Lucky Charm create?',a:['A random object to help solve the problem','A protective shield','An illusion double','A time portal'],correct:'A random object to help solve the problem',why:'Lucky Charm creates an object that Ladybug must figure out how to use to solve the challenge.'}
+];
+let qi=0,chosen='',checked=false,score=0;
+function renderQuiz(){const q=quiz[qi];document.querySelector('#quiz .kicker').textContent=`Question ${qi+1} of ${quiz.length}`;document.getElementById('question').textContent=q.q;document.getElementById('answers').innerHTML='';chosen='';checked=false;document.getElementById('feedback').textContent='';document.getElementById('next').textContent='Check answer';q.a.forEach(a=>{const b=document.createElement('button');b.className='answer';b.textContent=a;b.onclick=()=>{if(checked)return;chosen=a;document.querySelectorAll('.answer').forEach(x=>x.classList.toggle('selected',x.textContent===a))};document.getElementById('answers').appendChild(b)})}
+function nextQuestion(){if(!checked){if(!chosen){document.getElementById('feedback').textContent='Choose an answer first!';return}checked=true;const q=quiz[qi];const good=chosen===q.correct;if(good)score++;document.getElementById('feedback').textContent=(good?'✓ Correct! ':'Not quite. ')+q.why;document.getElementById('next').textContent=qi===quiz.length-1?'See my score':'Next question';return}if(qi<quiz.length-1){qi++;renderQuiz()}else{document.getElementById('question').textContent=`You scored ${score} out of ${quiz.length}!`;document.getElementById('answers').innerHTML='';document.getElementById('feedback').textContent='Want another round? Refresh the page to play again.';document.getElementById('next').style.display='none'}}
+
+const rpMiraculous={
+ ladybug:{kwami:'Tikki',power:'Lucky Charm',item:'yo-yo',emoji:'🐞',powerLine:'Your Lucky Charm gives you exactly the tool you need.'},
+ cat:{kwami:'Plagg',power:'Cataclysm',item:'staff',emoji:'🐈‍⬛',powerLine:'Your Cataclysm gives you a powerful way to break through obstacles.'},
+ fox:{kwami:'Trixx',power:'Mirage',item:'flute',emoji:'🦊',powerLine:'Your Mirage creates a clever illusion to distract and protect.'},
+ turtle:{kwami:'Wayzz',power:'Shell-ter',item:'shield',emoji:'🐢',powerLine:'Your Shell-ter creates a safe protective barrier.'},
+ bee:{kwami:'Pollen',power:'Venom',item:'spinning top',emoji:'🐝',powerLine:'Your Venom can briefly freeze a threat in place.'},
+ mouse:{kwami:'Mullo',power:'Multitude',item:'pendant',emoji:'🐭',powerLine:'Multitude lets you split into many tiny versions of yourself.'},
+ ox:{kwami:'Stompp',power:'Resistance',item:'nose ring',emoji:'🐂',powerLine:'Resistance protects you from other special powers.'},
+ tiger:{kwami:'Roaar',power:'Clout',item:'bracelet',emoji:'🐅',powerLine:'Clout gives you a mighty burst of strength.'},
+ rabbit:{kwami:'Fluff',power:'Burrow',item:'pocket watch',emoji:'🐇',powerLine:'The Burrow opens a path through time.'},
+ dragon:{kwami:'Longg',power:'Elemental powers',item:'choker',emoji:'🐉',powerLine:'You can call on wind, water, or lightning.'},
+ snake:{kwami:'Sass',power:'Second Chance',item:'lyre',emoji:'🐍',powerLine:'Second Chance lets you return to a marked moment and try again.'},
+ horse:{kwami:'Kaalki',power:'Voyage',item:'glasses',emoji:'🐴',powerLine:'Voyage opens a portal to another place.'},
+ monkey:{kwami:'Xuppu',power:'Uproar',item:'circlet',emoji:'🐒',powerLine:'Uproar disrupts an opponent’s special ability.'},
+ rooster:{kwami:'Orikko',power:'Sublimation',item:'thumb ring',emoji:'🐓',powerLine:'Sublimation grants one chosen special ability.'},
+ dog:{kwami:'Barkk',power:'Fetch',item:'collar',emoji:'🐶',powerLine:'Fetch helps you retrieve the object marked by your ball.'},
+ pig:{kwami:'Daizzi',power:'Gift',item:'anklet',emoji:'🐷',powerLine:'Gift reveals a heartfelt happy vision.'},
+ goat:{kwami:'Ziggy',power:'Genesis',item:'hair clips',emoji:'🐐',powerLine:'Genesis lets you create an object.'},
+
+};
+let rpState={step:0,name:'Hero',key:'ladybug',day:'school',kindness:0,bravery:0};
+function startRoleplay(){
+ rpState.name=document.getElementById('rp-name').value.trim()||'New Hero';
+ rpState.key=document.getElementById('rp-miraculous').value;
+ rpState.day=document.getElementById('rp-day').value;
+ rpState.step=0;rpState.kindness=0;rpState.bravery=0;
+ document.getElementById('roleplay-setup').hidden=true;
+ document.getElementById('roleplay-game').hidden=false;
+ document.getElementById('rp-day-label').textContent=rpState.name+'’s day';
+ renderRoleplay();
+}
+const rpScenes=[
+ {art:'☀️🏙️',title:'A morning in Paris',text:'The sun rises over Paris. '+ 'Your kwami, KWAMI, pops out and reminds you that being a hero is about more than having powers. How will you begin your day?',choices:[['Have breakfast and listen to your kwami.','kindness'],['Practice your Miraculous power.','bravery'],['Head out and see what Paris has planned.','next']]},
+ {art:'📣✨',title:'A little trouble nearby',text:'You hear that someone at a nearby park needs help. A crowd is gathering, and you notice something unusual. What do you do?',choices:[['Check that everyone is safe and reassure them.','kindness'],['Transform and investigate from a safe distance.','bravery'],['Ask a trusted hero to help you.','team']]},
+ {art:'🦹‍♀️🌈',title:'A villain appears!',text:'An akumatized villain is causing confusion in the square. Your kwami reminds you: think carefully, protect people, and use your power wisely. What is your plan?',choices:[['Use POWER to create an opening.','power'],['Use a clever distraction and guide people away.','kindness'],['Team up with Ladybug and Cat Noir.','team']]},
+ {art:'🌆💫',title:'The city is safe again',text:'The challenge is over. The people of Paris are grateful, and the evening lights begin to sparkle. How will you finish your day?',choices:[['Thank the other heroes and celebrate together.','team'],['Visit your kwami and reflect on the day.','kindness'],['Look out over Paris and promise to keep helping.','bravery']]}
+];
+function renderRoleplay(){
+ const scene=rpScenes[rpState.step],m=rpMiraculous[rpState.key];
+ document.getElementById('rp-step-label').textContent='Scene '+(rpState.step+1)+' of 4';
+ document.getElementById('rp-art').textContent=scene.art;
+ document.getElementById('rp-scene-title').textContent=scene.title;
+ let t=scene.text.replace('KWAMI',m.kwami).replace('POWER',m.power);
+ if(rpState.step===0)t='Hello, '+rpState.name+'! '+t;
+ document.getElementById('rp-scene-text').textContent=t;
+ const choices=document.getElementById('rp-choices');choices.innerHTML='';
+ scene.choices.forEach(([label,type])=>{const b=document.createElement('button');b.className='roleplay-choice';b.textContent=label;b.onclick=()=>chooseRoleplay(type);choices.appendChild(b)});
+ document.getElementById('rp-ending').hidden=true;
+}
+function chooseRoleplay(type){
+ if(type==='kindness')rpState.kindness++;
+ if(type==='bravery'||type==='power')rpState.bravery++;
+ if(type==='team')rpState.kindness++;
+ if(rpState.step<3){rpState.step++;renderRoleplay();return}
+ const m=rpMiraculous[rpState.key],ending=document.getElementById('rp-ending');
+ document.getElementById('rp-choices').innerHTML='';
+ document.getElementById('rp-step-label').textContent='Day complete!';
+ let title=rpState.kindness>rpState.bravery?'The Heart of a Hero':rpState.bravery>rpState.kindness?'The Brave Protector':'A True Team Player';
+ let msg=rpState.name+', your day as the '+m.emoji+' hero is complete! Your Miraculous was the '+rpState.key+' jewel, your kwami was '+m.kwami+', and your special power was '+m.power+'. '+m.powerLine+' You helped make Paris a little brighter. Your adventure ending: '+title+'.';
+ ending.textContent=msg;ending.hidden=false;
+ document.getElementById('rp-scene-title').textContent=title;
+ document.getElementById('rp-scene-text').textContent='Your Paris day is complete. Want to try a different Miraculous and make a new story?';
+ document.getElementById('rp-art').textContent='🏅✨';
+}
+function resetRoleplay(){document.getElementById('roleplay-game').hidden=true;document.getElementById('roleplay-setup').hidden=false}
+
+
+// Daily rewards are stored locally in this browser.
+const REWARD_KEY='miraculousWorldDailyRewardsV1';
+function rewardData(){try{return JSON.parse(localStorage.getItem(REWARD_KEY))||{stars:0,lastClaim:'',streak:0,owned:[]}}catch(e){return {stars:0,lastClaim:'',streak:0,owned:[]}}}
+function saveRewardData(d){try{localStorage.setItem(REWARD_KEY,JSON.stringify(d));return true}catch(e){return false}}
+function dayStamp(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function renderRewards(){const d=rewardData(),today=dayStamp(),yesterday=dayStamp(new Date(Date.now()-86400000));document.getElementById('star-balance').textContent=d.stars;document.getElementById('reward-streak').textContent='🔥 Your streak: '+d.streak+' '+(d.streak===1?'day':'days');const b=document.getElementById('claim-daily');b.disabled=d.lastClaim===today;b.textContent=d.lastClaim===today?'✓ Daily reward claimed':"Claim today's reward (+25 ⭐)";document.getElementById('owned-powers').textContent='Unlocked boosts: '+(d.owned.length?d.owned.map(k=>({lucky:'Lucky Boost',shield:'Guardian Shield',ultimate:'Ultimate Spark'}[k])).join(' · '):'none yet')+'.';document.querySelectorAll('.reward-card').forEach((card,i)=>{const key=['lucky','shield','ultimate'][i],btn=card.querySelector('button');btn.disabled=d.owned.includes(key);btn.textContent=d.owned.includes(key)?'✓ Unlocked':'Unlock boost'})}
+function claimDailyReward(){const d=rewardData(),today=dayStamp(),yesterday=dayStamp(new Date(Date.now()-86400000));if(d.lastClaim===today)return;d.streak=d.lastClaim===yesterday?d.streak+1:1;d.lastClaim=today;d.stars+=25;if(d.streak%7===0)d.stars+=25;if(!saveRewardData(d)){alert('Your browser could not save this reward.');return}renderRewards();playChime()}
+function buyPower(key){const costs={lucky:50,shield:75,ultimate:120},d=rewardData();if(d.owned.includes(key))return;if(d.stars<costs[key]){alert('You need '+(costs[key]-d.stars)+' more Miraculous Stars for this boost.');return}d.stars-=costs[key];d.owned.push(key);saveRewardData(d);renderRewards();playChime()}
+renderRewards();
+
+renderQuiz();
+
+const THEORY_KEY='miraculousWorldTheoriesV1';
+function loadTheories(){try{return JSON.parse(localStorage.getItem(THEORY_KEY)||'[]')}catch(e){return []}}
+function saveTheories(items){try{localStorage.setItem(THEORY_KEY,JSON.stringify(items));return true}catch(e){return false}}
+function renderTheories(){
+ const items=loadTheories(),list=document.getElementById('theory-list');
+ document.getElementById('theory-count').textContent=items.length+' '+(items.length===1?'theory':'theories');
+ list.innerHTML='';
+ if(!items.length){const empty=document.createElement('div');empty.className='empty-theories';empty.textContent='No theories posted yet. Be the first to start a discussion!';list.appendChild(empty);return}
+ items.slice().reverse().forEach(item=>{
+  const card=document.createElement('article');card.className='theory-card';
+  const title=document.createElement('h3');title.textContent=item.title;
+  const meta=document.createElement('div');meta.className='theory-meta';meta.textContent=item.topic+' · by '+item.name+' · '+item.date;
+  const body=document.createElement('p');body.textContent=item.body;
+  const actions=document.createElement('div');actions.className='theory-actions';
+  const like=document.createElement('button');like.className='like-btn';like.type='button';like.textContent='♥ '+(item.likes||0)+' likes';
+  like.addEventListener('click',()=>{const all=loadTheories();const found=all.find(x=>x.id===item.id);if(found){found.likes=(found.likes||0)+1;saveTheories(all);renderTheories()}});
+  actions.appendChild(like);card.append(title,meta,body,actions);list.appendChild(card);
+ });
+}
+document.getElementById('theory-form').addEventListener('submit',event=>{
+ event.preventDefault();
+ const items=loadTheories();
+ const entry={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),
+  name:document.getElementById('theory-name').value.trim(),
+  title:document.getElementById('theory-title').value.trim(),
+  topic:document.getElementById('theory-topic').value,
+  body:document.getElementById('theory-body').value.trim(),
+  date:new Date().toLocaleDateString(),likes:0};
+ if(!entry.name||!entry.title||!entry.body)return;
+ items.push(entry);
+ if(!saveTheories(items)){alert('Your browser could not save this theory. Check your browser storage settings.');return}
+ event.target.reset();renderTheories();
+});
+renderTheories();
+
+let audioCtx=null,oscillators=[],musicOn=false,musicTimer=null;
+function ctx(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}
+function playChime(){try{const c=ctx(),now=c.currentTime;[523.25,659.25,783.99].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,now+i*.11);g.gain.exponentialRampToValueAtTime(.11,now+i*.11+.025);g.gain.exponentialRampToValueAtTime(.0001,now+i*.11+.34);o.connect(g);g.connect(c.destination);o.start(now+i*.11);o.stop(now+i*.11+.36)})}catch(e){}}
+function toggleMusic(){const btn=document.getElementById('music');if(musicOn){musicOn=false;clearInterval(musicTimer);oscillators.forEach(o=>{try{o.stop()}catch(e){}});oscillators=[];btn.textContent='♪ Play ambient music';return}musicOn=true;btn.textContent='Ⅱ Stop ambient music';const c=ctx();let step=0;const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];function note(){if(!musicOn)return;const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=notes[step++%notes.length];g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.025,c.currentTime+.08);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.65);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.7);oscillators.push(o);if(oscillators.length>12)oscillators.shift()}note();musicTimer=setInterval(note,720)}
+
+// Additional fan-made activities. All progress is local to this browser.
+const EXTRA_KEY='miraculousWorldExtrasV1';
+function extraData(){try{return JSON.parse(localStorage.getItem(EXTRA_KEY))||{friends:{},missions:[],costume:null,collection:[],trophies:[]}}catch(e){return {friends:{},missions:[],costume:null,collection:[],trophies:[]}}}
+function saveExtra(d){localStorage.setItem(EXTRA_KEY,JSON.stringify(d))}
+const kwamiInfo=[['Tikki','🐞','Creation','You have a kind heart. Let’s make something wonderful!'],['Plagg','🐈‍⬛','Destruction','A little snack and a clever plan? Sounds perfect.'],['Trixx','🦊','Illusion','There is always another way to see a problem.'],['Wayzz','🐢','Protection','Patience and care can keep everyone safe.'],['Pollen','🐝','Action','Stand tall and trust your thoughtful choices.'],['Mullo','🐭','Multiplication','Small steps can add up to something amazing.'],['Sass','🐍','Intuition','Take a breath, think it through, and choose wisely.'],['Fluff','🐇','Evolution','Every new path is a chance to learn.'],['Longg','🐉','Perfection','Balance helps you find your strength.'],['Daizzi','🐷','Jubilation','Remember the little things that bring joy.']];
+function renderKwamis(){const d=extraData(),root=document.getElementById('kwami-cards');root.innerHTML='';kwamiInfo.forEach(([name,emoji,power,line])=>{let n=d.friends[name]||0;const card=document.createElement('article');card.className='kwami-card';card.innerHTML=`<div class="avatar">${emoji}</div><h3>${name}</h3><span class="tag">${power}</span><p>${line}</p><p>Friendship: ${n} ✦</p><div class="kwami-actions"><button type="button" onclick="speakKwami('${name}')">🔊 Hear ${name}</button><button type="button" onclick="befriendKwami('${name}')">＋ Say hello</button></div>`;root.appendChild(card)})}
+function speakKwami(name){const k=kwamiInfo.find(x=>x[0]===name);if(!k)return;if(!('speechSynthesis'in window)){alert('Your browser does not support speech voices.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(name+' says: '+k[3]);u.rate=name==='Plagg'?1.08:0.94;u.pitch=['Tikki','Pollen','Daizzi'].includes(name)?1.35:['Plagg','Wayzz'].includes(name)?0.78:1.08;speechSynthesis.speak(u)}
+function befriendKwami(name){const d=extraData();d.friends[name]=(d.friends[name]||0)+1;saveExtra(d);renderKwamis();playChime();if(d.friends[name]>=3)addTrophy('kwamiFriend')}
+function saveCostume(){const d=extraData();d.costume={name:document.getElementById('costume-name').value.trim()||'My Hero',color:document.getElementById('costume-color').value,style:document.getElementById('costume-style').value,accessory:document.getElementById('costume-accessory').value};saveExtra(d);const p=document.getElementById('costume-preview');p.style.background=d.costume.color;p.textContent='🦸 '+d.costume.accessory.split(' ')[0];document.getElementById('costume-saved').textContent=d.costume.name+' saved! '+d.costume.style+' · '+d.costume.accessory;addTrophy('designer')}
+const missions=[{id:'lost-lucky-charm',title:'The Missing Lucky Charm',emoji:'🔎',desc:'A small keepsake has gone missing near the bakery. Follow the clue.',clue:'The clue says: “I am warm, round, and often shared at breakfast.” What place should you check?',answer:['bakery','the bakery'],reward:30},{id:'park-picnic',title:'Picnic in the Park',emoji:'🧺',desc:'Help a family find their picnic basket and keep the park welcoming.',clue:'A note says: “Look where flowers bloom and benches invite a rest.” What area is it?',answer:['garden','flower garden','park garden'],reward:30},{id:'rooftop-riddle',title:'The Rooftop Riddle',emoji:'🌇',desc:'Solve a friendly riddle to reveal a hidden hero message.',clue:'“I shine at night, guide travelers, and stand tall in Paris.” What am I?',answer:['eiffel tower','the eiffel tower'],reward:40}];
+function renderMissions(){const d=extraData(),root=document.getElementById('mission-list');root.innerHTML='';missions.forEach(m=>{const done=d.missions.includes(m.id),c=document.createElement('article');c.className='mission-card';c.innerHTML=`<div class="avatar">${m.emoji}</div><h3>${m.title}</h3><p>${m.desc}</p><p><strong>Reward: ${m.reward} Stars</strong></p><button class="btn ${done?'secondary':''}" ${done?'disabled':''} onclick="startMission('${m.id}')">${done?'✓ Completed':'Start mission'}</button>`;root.appendChild(c)});document.getElementById('mission-status').textContent='Completed '+d.missions.length+' of '+missions.length+' missions. Stars: '+rewardData().stars;}
+function startMission(id){const m=missions.find(x=>x.id===id);if(!m)return;const answer=prompt(m.clue);if(answer===null)return;if(m.answer.includes(answer.trim().toLowerCase())){const d=extraData();if(!d.missions.includes(id)){d.missions.push(id);saveExtra(d);const r=rewardData();r.stars+=m.reward;saveRewardData(r);renderRewards();addTrophy('mission');alert('Correct! You earned '+m.reward+' Miraculous Stars. ✨')}renderMissions();renderCollection()}else alert('Not quite! Try thinking about the clue and give it another go.');}
+const collectibles=[['Tikki','🐞','Creation kwami'],['Plagg','🐈‍⬛','Destruction kwami'],['Trixx','🦊','Illusion kwami'],['Wayzz','🐢','Protection kwami'],['Ladybug','❤️','Miraculous hero'],['Cat Noir','🖤','Miraculous hero'],['Paris Mission Badge','🏅','Earned by completing a mission']];
+function renderCollection(){const d=extraData(),earned=new Set(['Ladybug','Cat Noir',...(d.missions.length?['Paris Mission Badge']:[]),...Object.keys(d.friends).filter(k=>d.friends[k]>0)]),root=document.getElementById('collection-list');root.innerHTML='';collectibles.forEach(([name,emoji,desc])=>{const ok=earned.has(name),c=document.createElement('article');c.className='collection-card'+(ok?'':' locked');c.innerHTML=`<div class="avatar">${ok?emoji:'🔒'}</div><h3>${ok?name:'Undiscovered'}</h3><p>${ok?desc:'Explore the site and make discoveries to add this entry.'}</p>`;root.appendChild(c)})}
+function buildTeam(){const chosen=[...document.querySelectorAll('.team-pick:checked')];if(chosen.length>3){alert('Choose up to three heroes.');return}if(!chosen.length){alert('Choose at least one hero.');return}const names=chosen.map(x=>x.value.split(' — ')[0]);const powers=chosen.map(x=>x.value.split(' — ')[1]);const note=powers.includes('Protection')&&powers.includes('Illusion')?'A clever, well-protected team!':powers.includes('Creation')&&powers.includes('Destruction')?'A balanced team with creative solutions and bold action!':'Your team can combine its different strengths to help Paris.';document.getElementById('team-result').textContent=names.join(' + ')+'. '+note;addTrophy('team')}
+const trophyInfo=[['designer','🎨','Style Icon','Saved a custom hero costume.'],['kwamiFriend','💚','Kwami Companion','Reached three friendship points with a kwami.'],['mission','🗺️','Paris Helper','Completed a Paris mission.'],['team','🤝','Team Captain','Built a hero team.'],['explorer','🌟','World Explorer','Visited the new fan activities.'],['parisDay','🌆','Paris Daydreamer','Completed a day in the Paris Life Simulator.']];
+function addTrophy(id){const d=extraData();if(!d.trophies.includes(id)){d.trophies.push(id);saveExtra(d);renderTrophies()}}
+function renderTrophies(){const d=extraData(),root=document.getElementById('trophy-list');root.innerHTML='';trophyInfo.forEach(([id,emoji,title,desc])=>{const ok=d.trophies.includes(id),c=document.createElement('article');c.className='trophy-card'+(ok?'':' locked');c.innerHTML=`<div class="avatar">${ok?emoji:'🔒'}</div><h3>${ok?title:'???'}</h3><p>${ok?desc:'Keep exploring to unlock this trophy.'}</p>`;root.appendChild(c)})}
+const identityHeroes=[
+ {hero:'Ladybug',civilian:'Marinette Dupain-Cheng',power:'Creation — Lucky Charm',miraculous:'Ladybug earrings',kwami:'Tikki',emoji:'🐞'},
+ {hero:'Cat Noir',civilian:'Adrien Agreste',power:'Destruction — Cataclysm',miraculous:'Cat ring',kwami:'Plagg',emoji:'🐈‍⬛'},
+ {hero:'Rena Rouge',civilian:'Alya Césaire',power:'Illusion — Mirage',miraculous:'Fox necklace',kwami:'Trixx',emoji:'🦊'},
+ {hero:'Carapace',civilian:'Nino Lahiffe',power:'Protection — Shell-ter',miraculous:'Turtle bracelet',kwami:'Wayzz',emoji:'🐢'},
+ {hero:'Queen Bee',civilian:'Chloé Bourgeois',power:'Action — Venom',miraculous:'Bee hair comb',kwami:'Pollen',emoji:'🐝'},
+ {hero:'Vesperia',civilian:'Zoé Lee',power:'Action — Venom',miraculous:'Bee hair comb',kwami:'Pollen',emoji:'🐝'},
+ {hero:'Pegasus',civilian:'Max Kanté',power:'Migration — Voyage',miraculous:'Horse glasses',kwami:'Kaalki',emoji:'🐴'},
+ {hero:'King Monkey',civilian:'Kim Ature',power:'Derision — Uproar',miraculous:'Monkey circlet',kwami:'Xuppu',emoji:'🐒'},
+ {hero:'Purple Tigress',civilian:'Juleka Couffaine',power:'Exaltation — Clout',miraculous:'Tiger panjas',kwami:'Roaar',emoji:'🐅'},
+ {hero:'Pigella',civilian:'Rose Lavillant',power:'Jubilation — Gift',miraculous:'Pig anklet',kwami:'Daizzi',emoji:'🐷'},
+ {hero:'Ryuko',civilian:'Kagami Tsurugi',power:'Perfection — elemental dragon powers',miraculous:'Dragon choker',kwami:'Longg',emoji:'🐉'},
+ {hero:'Bunnyx',civilian:'Alix Kubdel',power:'Evolution — Burrow',miraculous:'Rabbit pocket watch',kwami:'Fluff',emoji:'🐰'},
+ {hero:'Miss Hound',civilian:'Sabrina Raincomprix',power:'Adoration — Fetch',miraculous:'Dog collar',kwami:'Barkk',emoji:'🐶'}
+];
+function renderIdentityDatabase(){const q=(document.getElementById('identity-search')?.value||'').trim().toLowerCase(),root=document.getElementById('identity-results');if(!root)return;const matches=identityHeroes.filter(h=>(h.hero+' '+h.civilian+' '+h.power+' '+h.miraculous+' '+h.kwami).toLowerCase().includes(q));root.innerHTML='';matches.forEach((h,i)=>{const card=document.createElement('article');card.className='identity-record';const id='identity-reveal-'+identityHeroes.indexOf(h);card.innerHTML=`<div class="avatar" style="height:85px;font-size:42px">${h.emoji}</div><h3>${h.hero}</h3><p><strong>Power:</strong> ${h.power}</p><p><strong>Miraculous:</strong> ${h.miraculous}</p><p><strong>Kwami:</strong> ${h.kwami}</p><div class="civilian" id="${id}" hidden><strong>Civilian identity:</strong> ${h.civilian}</div><button type="button" onclick="toggleIdentityRecord('${id}',this)">Reveal civilian identity</button>`;root.appendChild(card)});document.getElementById('identity-count').textContent=`Showing ${matches.length} of ${identityHeroes.length} hero files.`}
+function toggleIdentityRecord(id,button){const el=document.getElementById(id);el.hidden=!el.hidden;button.textContent=el.hidden?'Reveal civilian identity':'Hide civilian identity'}
+renderIdentityDatabase();
+const parisDays={
+ bakery:{name:'The bakery',emoji:'🥐',scenes:[['A busy morning','The bakery is full of warm bread and friendly chatter. Sabine asks if you can help prepare for the morning rush.',['Help arrange the pastries','Welcome the customers','Ask Marinette what she is working on']],['A familiar visitor','A friend stops by and notices a new pastry on the counter.',['Suggest sharing a sample','Help choose a name for it','Offer to tidy the tables']],['An afternoon treat','The rush is over. There is time for one little treat before heading out.',['Enjoy a croissant outside','Take a peaceful walk','Write down an idea for tomorrow']]]},
+ school:{name:'Collège Françoise Dupont',emoji:'📚',scenes:[['Before class','The school courtyard is buzzing. Your classmates are deciding what to do after lessons.',['Join a group project','Help a classmate with notes','Share a funny story']],['A teamwork challenge','The class is preparing a small presentation and needs one more idea.',['Suggest a creative poster','Organize everyone’s ideas','Volunteer to present']],['The final bell','Classes are over and the afternoon is yours.',['Visit the bakery','Walk through the park','Explore a bookshop']]]},
+ park:{name:'The park',emoji:'🌳',scenes:[['A calm morning','The park is peaceful. A little dog is looking for its owner nearby.',['Ask nearby visitors if they recognize it','Check its tag and help contact its owner','Stay nearby while its owner is found']],['A community idea','You notice a group planning a small neighborhood clean-up.',['Help make a friendly sign','Collect litter with the group','Invite more neighbors to join']],['Golden afternoon','The park is looking lovely in the afternoon light.',['Read beneath a tree','Enjoy the fountain','Head to the Seine for a walk']]]},
+ seine:{name:'The Seine',emoji:'🚲',scenes:[['Riverside stroll','The river sparkles in the morning sun. A street artist is sketching the bridges.',['Stop to admire the artwork','Ask about the artist’s inspiration','Find a quiet place to sketch too']],['A little discovery','You spot a small outdoor book stand along the path.',['Browse for a mystery story','Choose a book about Paris','Recommend a book to another visitor']],['Evening in Paris','The city lights begin to shimmer across the water.',['Watch the boats pass','Take a photo of the skyline','Head home after a lovely day']]]}
+};
+let parisDayKey='bakery',parisDayStep=0;
+function startParisDay(){parisDayKey=document.getElementById('paris-start').value;parisDayStep=0;document.getElementById('paris-life-setup').hidden=true;document.getElementById('paris-life-game').hidden=false;renderParisDay()}
+function renderParisDay(){const d=parisDays[parisDayKey],scene=d.scenes[parisDayStep];document.getElementById('pl-location').textContent=d.name;document.getElementById('pl-step').textContent=`Stop ${parisDayStep+1} of 3`;document.getElementById('pl-art').textContent=d.emoji;document.getElementById('pl-title').textContent=scene[0];document.getElementById('pl-text').textContent=scene[1];const root=document.getElementById('pl-choices');root.innerHTML='';document.getElementById('pl-result').hidden=true;scene[2].forEach((choice,i)=>{const b=document.createElement('button');b.className='roleplay-choice';b.type='button';b.textContent=choice;b.onclick=()=>chooseParisDay(choice,i);root.appendChild(b)});document.getElementById('pl-restart').textContent='Plan another day'}
+function chooseParisDay(choice,index){const d=parisDays[parisDayKey];if(parisDayStep<2){const root=document.getElementById('pl-choices');root.innerHTML='';document.getElementById('pl-text').textContent=choice+' — a thoughtful choice! The day continues as Paris welcomes a new moment.';const b=document.createElement('button');b.className='btn';b.textContent='Continue';b.onclick=()=>{parisDayStep++;renderParisDay()};root.appendChild(b)}else{document.getElementById('pl-choices').innerHTML='';document.getElementById('pl-result').hidden=false;document.getElementById('pl-result').textContent=`Your Paris day is complete! You spent time at ${d.name.toLowerCase()}, chose to: “${choice},” and made the city feel a little more welcoming. ✨`;document.getElementById('pl-step').textContent='Day complete';document.getElementById('pl-restart').textContent='Play another day';addTrophy('parisDay')}}
+function resetParisDay(){document.getElementById('paris-life-game').hidden=true;document.getElementById('paris-life-setup').hidden=false}
+
+function renderNewFeatures(){renderKwamis();renderMissions();renderCollection();renderTrophies();const c=extraData().costume;if(c){document.getElementById('costume-name').value=c.name;document.getElementById('costume-color').value=c.color;document.getElementById('costume-style').value=c.style;document.getElementById('costume-accessory').value=c.accessory;document.getElementById('costume-preview').style.background=c.color;document.getElementById('costume-preview').textContent='🦸 '+c.accessory.split(' ')[0]}}
+renderNewFeatures();
+
+</script>
+</body></html>
