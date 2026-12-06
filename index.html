@@ -68,13 +68,21 @@ main > .section{animation:page-arrive .28s ease both}
 nav button{white-space:nowrap}
 @keyframes page-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){main > .section{animation:none}}
+
+/* INTERACTIVE STORY STUDIO */
+.story-banner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(22px,4vw,38px);border-radius:24px;background:linear-gradient(120deg,#211d48,#533b83 58%,#a54f85);color:#fff;margin:18px 0 22px;overflow:hidden}
+.story-banner h2{font-size:clamp(26px,4vw,38px);margin:7px 0}.story-banner p{max-width:620px;color:#f4eefe;line-height:1.7;margin:0}.story-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.story-meta span{font-size:12px;padding:7px 11px;border-radius:20px;background:#ffffff20;border:1px solid #ffffff35}
+.story-emblem{font-size:clamp(42px,7vw,76px);white-space:nowrap;filter:drop-shadow(0 8px 18px #120d3344)}.story-emblem span{font-size:.55em;vertical-align:top}
+.story-layout{display:grid;grid-template-columns:minmax(210px,.72fr) minmax(0,1.8fr);gap:18px;align-items:start}.story-side{padding:20px}.story-side h3{margin:0 0 8px}.story-stat{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line,#e7e2ee);font-size:14px}.story-stat strong{color:var(--accent,#6746a5)}.story-progress{height:9px;border-radius:20px;background:#eee9f5;overflow:hidden;margin:17px 0 9px}.story-progress div{height:100%;width:0;background:linear-gradient(90deg,#e45c91,#7956c8);transition:width .25s}.story-inventory-title{margin-top:22px!important}.story-side ul{padding-left:20px;line-height:1.8;font-size:14px}.story-reset{width:100%;margin-top:12px}.story-play{padding:clamp(20px,4vw,38px);min-height:420px}.story-scene-icon{font-size:48px;margin:16px 0 10px}.story-play h3{font-size:clamp(23px,3vw,31px);margin:8px 0 12px}.story-play p{line-height:1.8}.story-play label{display:block;font-weight:700;margin:17px 0 7px}.story-play input,.story-play select{width:100%;padding:12px 13px;border:1px solid #d9d1e4;border-radius:12px;background:#fff;color:#29233b;font:inherit}.story-play #story-start{margin-top:22px}.story-scene-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.story-scene-text{white-space:pre-line;color:var(--text,#373044);font-size:16px}.story-choices{display:grid;gap:10px;margin-top:22px}.story-choice{width:100%;text-align:left;padding:14px 16px;border:1px solid #d8cce8;border-radius:14px;background:#faf7ff;color:#302442;font:inherit;font-weight:650;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}.story-choice:hover{transform:translateY(-2px);border-color:#8c69bd;background:#f2eafa}.story-feedback{min-height:26px;margin-top:14px;color:#6b4b96;font-size:14px}.story-ending-stats{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.story-ending-stats span{padding:9px 12px;border-radius:12px;background:#f2edf8;font-size:13px}.story-footnote{font-size:12px;color:var(--muted,#777);margin-top:14px}.story-side .muted,.story-play .muted{color:var(--muted,#777);font-size:13px}.story-play .kicker{font-size:11px;letter-spacing:2px;font-weight:800;color:#8a5bb0}.story-side .story-reset{font-size:13px}
+@media(max-width:760px){.story-layout{grid-template-columns:1fr}.story-side{order:2}.story-banner{align-items:flex-start}.story-emblem{font-size:42px}}
+
 </style>
 </head>
 <body>
 <header class="topbar"><div class="nav">
   <div class="brand"><span class="brand-mark">🐞</span> MIRACULOUS WORLD</div>
   <nav aria-label="Main navigation">
-    <button class="active" data-target="home">Home</button><button data-target="heroes">Heroes</button><button data-target="identities">Identity DB</button><button data-target="magic">Magic</button><button data-target="episodes">Seasons</button><button data-target="watch">Watch</button><button data-target="villains">Villains</button><button data-target="theories">Theories</button><button data-target="roleplay">Roleplay</button><button data-target="rewards">Daily Rewards</button><button data-target="kwamis">Kwami Friends</button><button data-target="missions">Missions</button><button data-target="collection">Collection</button><button data-target="creator">Costume Lab</button><button data-target="team">Team Builder</button><button data-target="achievements">Trophies</button><button data-target="quiz">Quiz</button><button data-target="paris">Paris</button><button data-target="paris-life">Paris Life</button>
+    <button class="active" data-target="home">Home</button><button data-target="heroes">Heroes</button><button data-target="identities">Identity DB</button><button data-target="magic">Magic</button><button data-target="episodes">Seasons</button><button data-target="watch">Watch</button><button data-target="villains">Villains</button><button data-target="theories">Theories</button><button data-target="roleplay">Roleplay</button><button data-target="story-studio">📖 Story Studio</button><button data-target="rewards">Daily Rewards</button><button data-target="kwamis">Kwami Friends</button><button data-target="missions">Missions</button><button data-target="collection">Collection</button><button data-target="creator">Costume Lab</button><button data-target="team">Team Builder</button><button data-target="achievements">Trophies</button><button data-target="quiz">Quiz</button><button data-target="paris">Paris</button><button data-target="paris-life">Paris Life</button>
   </nav>
 </div></header>
 <section class="hero" id="home"><div class="hero-inner">
@@ -245,6 +253,51 @@ nav button{white-space:nowrap}
 <section class="section"><div class="section-head"><div><div class="kicker">Set the mood</div><h2>Music & sound effects</h2></div></div>
 <div class="sound-panel"><div><strong>Miraculous sound studio</strong><p>Optional original electronic tones and chimes. No show soundtrack is included.</p></div><div class="actions" style="margin:0"><button class="btn dark" id="music" onclick="toggleMusic()">♪ Play ambient music</button><button class="btn" onclick="playChime()">✦ Play chime</button></div></div>
 </section>
+
+<section class="section" id="story-studio">
+ <div class="section-head"><div><div class="kicker">Choose your path through Paris</div><h2>📖 Interactive Story Studio</h2></div><p class="sub">You're not just reading the story — your choices shape what happens next. Your progress saves in this browser.</p></div>
+ <div class="story-banner">
+  <div><div class="eyebrow">YOUR FIRST ADVENTURE</div><h2>A New Beginning</h2><p>A new student arrives in Paris and discovers that an ordinary school day can lead to an extraordinary mystery.</p><div class="story-meta"><span>✦ 5 chapters</span><span>✦ Multiple endings</span><span>✦ Choices matter</span></div></div>
+  <div class="story-emblem">🐞<span>✨</span>🗼</div>
+ </div>
+ <div class="story-layout">
+  <aside class="story-side card">
+   <h3>Story guide</h3><p class="muted">Your adventure updates as you play.</p>
+   <div class="story-stat"><span>Chapter</span><strong id="story-chapter-stat">Not started</strong></div>
+   <div class="story-stat"><span>Friendship</span><strong id="story-friend-stat">0</strong></div>
+   <div class="story-stat"><span>Clues found</span><strong id="story-clue-stat">0</strong></div>
+   <div class="story-progress"><div id="story-progress-fill"></div></div>
+   <p class="muted" id="story-save-status" aria-live="polite">Your story will save on this device.</p>
+   <h3 class="story-inventory-title">🎒 Your inventory</h3><ul id="story-inventory"><li class="muted">Nothing collected yet</li></ul>
+   <button class="btn secondary story-reset" id="story-reset" type="button">↻ Start over</button>
+  </aside>
+  <div class="story-play card" id="story-play">
+   <div id="story-setup">
+    <div class="story-scene-icon">🌸</div><div class="kicker">BEFORE THE STORY BEGINS</div><h3>Welcome to Paris!</h3>
+    <p>First, tell us what to call you. Then step into your first day at Collège Françoise Dupont.</p>
+    <label for="story-player-name">Your character's name</label><input id="story-player-name" maxlength="24" placeholder="Enter a name" autocomplete="off">
+    <label for="story-personality">How do you approach a new adventure?</label>
+    <select id="story-personality"><option value="kind">Kind and thoughtful</option><option value="curious">Curious and observant</option><option value="brave">Brave and adventurous</option></select>
+    <button class="btn" id="story-start" type="button">Begin Chapter 1 ✨</button>
+    <p class="muted">This fan-made story is separate from the show's official episodes.</p>
+   </div>
+   <div id="story-scene" hidden>
+    <div class="story-scene-top"><span class="tag" id="story-chapter-label">CHAPTER 1</span><span class="muted" id="story-scene-count">Scene 1</span></div>
+    <div class="story-scene-icon" id="story-scene-icon">🏫</div>
+    <h3 id="story-scene-title"></h3><p id="story-scene-text" class="story-scene-text"></p>
+    <div class="story-choices" id="story-choices"></div>
+    <div class="story-feedback" id="story-feedback" aria-live="polite"></div>
+   </div>
+   <div id="story-ending" hidden>
+    <div class="story-scene-icon">🌟</div><div class="kicker">ADVENTURE COMPLETE</div><h3 id="story-ending-title">Your Paris story</h3><p id="story-ending-text"></p>
+    <div class="story-ending-stats" id="story-ending-stats"></div>
+    <button class="btn" id="story-replay" type="button">Play again with new choices ↻</button>
+   </div>
+  </div>
+ </div>
+ <p class="story-footnote">Progress and endings are saved locally in this browser on this device. They are not shared with other visitors.</p>
+</section>
+
 </main>
 <footer><div class="brand" style="justify-content:center"><span class="brand-mark">🐞</span> MIRACULOUS WORLD</div><p><small>Unofficial fan-made website. Miraculous™ and its characters belong to their respective rights holders. This project is not affiliated with or endorsed by them.</small></p></footer>
 <script>
@@ -499,6 +552,33 @@ function resetParisDay(){document.getElementById('paris-life-game').hidden=true;
 
 function renderNewFeatures(){renderKwamis();renderMissions();renderCollection();renderTrophies();const c=extraData().costume;if(c){document.getElementById('costume-name').value=c.name;document.getElementById('costume-color').value=c.color;document.getElementById('costume-style').value=c.style;document.getElementById('costume-accessory').value=c.accessory;document.getElementById('costume-preview').style.background=c.color;document.getElementById('costume-preview').textContent='🦸 '+c.accessory.split(' ')[0]}}
 renderNewFeatures();
+
+
+/* INTERACTIVE STORY STUDIO GAME */
+(function(){
+ const KEY='miraculousWorldStoryStudioV1';
+ const chapters={arrival:1,meeting:2,mystery:3,choice:4,finale:5};
+ const scenes={
+  arrival:{chapter:1,title:'A New Face in Class',icon:'🏫',text:()=> 'The classroom is buzzing when you step inside. Marinette notices you standing by the door and gives you a welcoming wave. “Hi! You must be new. I’m Marinette. Want to sit with us?”',choices:[{label:'Sit with Marinette and introduce yourself.',next:'meeting',friend:2,kind:'You make a warm first impression.'},{label:'Look around and find a seat near the window.',next:'meeting',curious:2,clue:'A tiny blue ribbon',kind:'You notice a little detail others missed.'},{label:'Confidently introduce yourself to the whole class.',next:'meeting',brave:2,friend:1,kind:'Your confidence makes everyone curious.'}]},
+  meeting:{chapter:2,title:'A Friendly Welcome',icon:'🌸',text:(p)=>'At lunch, '+p.name+' joins Marinette, Alya, Nino, and Adrien. Alya is already asking about your move to Paris. Nino offers to show you the best places around school after class.',choices:[{label:'Ask Alya about the city and its secrets.',next:'mystery',curious:2,friend:1,clue:'A folded city map',kind:'Alya loves your curiosity and shares a map.'},{label:'Thank everyone and suggest exploring together.',next:'mystery',kind: 'The group is happy to make plans with you.',friend:2},{label:'Ask Adrien what he likes most about Paris.',next:'mystery',friend:2,kind:'You find something in common.'}]},
+  mystery:{chapter:3,title:'A Strange Discovery',icon:'🔎',text:()=> 'After school, a soft golden glow flickers near a quiet courtyard. You spot a little charm on the ground beside a note that reads: “For the person who notices.” The others are a few steps behind you.',choices:[{label:'Pick up the charm and study its tiny symbol.',next:'choice',clue:'A mysterious golden charm',curious:2,kind:'You carefully collect the charm. There may be a clue hidden in its design.'},{label:'Call your new friends over to look together.',next:'choice',friend:2,kind:'Your friends gather around and help you investigate.'},{label:'Take a picture of the note before touching anything.',next:'choice',clue:'A photo of the mysterious note',brave:1,kind:'A good investigator keeps a record of discoveries.'}]},
+  choice:{chapter:4,title:'A Choice for Paris',icon:'🗼',text:()=> 'A sudden gust scatters papers across the courtyard. A younger student looks worried because an important drawing has blown toward the fountain. Your friends look to you to decide what to do first.',choices:[{label:'Help the student recover the drawing.',next:'finale',friend:2,kind:'The student is relieved, and your friends admire your kindness.'},{label:'Ask your friends to help while you gather the papers.',next:'finale',friend:2,brave:1,kind:'Working together, you quickly gather everything.'},{label:'Secure the mysterious note and then help the student.',next:'finale',curious:1,clue:'A second symbol clue',kind:'You keep the clue safe and still make time to help.'}]},
+  finale:{chapter:5,title:'The Secret of the Charm',icon:'✨',text:(p)=>'As the sun sets over Paris, the charm begins to shimmer. A small message appears: “Every great adventure begins with a choice.” '+p.name+' looks at the new friends standing nearby. Maybe this is only the beginning…',choices:[{label:'Share what you discovered with your friends.',ending:'open',friend:2,kind:'You decide that trust is the best way to begin.'},{label:'Keep the charm safe and solve its mystery together later.',ending:'mystery',curious:2,kind:'You choose patience — there is still more to discover.'},{label:'Promise to help protect the people of Paris.',ending:'hero',brave:2,friend:1,kind:'Your new friends are inspired by your determination.'}]}
+ };
+ let state=null;
+ const $=id=>document.getElementById(id);
+ function fresh(name,personality){return {name:name,personality:personality,scene:'arrival',friend:personality==='kind'?1:0,curious:personality==='curious'?1:0,brave:personality==='brave'?1:0,clues:[],visited:1,ending:null}}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(state));$('story-save-status').textContent='✓ Progress saved on this device';}catch(e){$('story-save-status').textContent='Progress could not be saved in this browser.'}}
+ function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');return v&&v.name&&v.scene? v:null}catch(e){return null}}
+ function updateSide(){const chapter=state?chapters[state.scene]||5:0;$('story-chapter-stat').textContent=state?(state.ending?'Complete':'Chapter '+chapter+' of 5'):'Not started';$('story-friend-stat').textContent=state?state.friend:'0';$('story-clue-stat').textContent=state?state.clues.length:'0';$('story-progress-fill').style.width=state?(state.ending?'100%':Math.round((chapter-1)/5*100)+'%'):'0%';$('story-inventory').innerHTML='';if(!state||!state.clues.length){$('story-inventory').innerHTML='<li class="muted">Nothing collected yet</li>';}else state.clues.forEach(c=>{const li=document.createElement('li');li.textContent=c;$('story-inventory').appendChild(li);});}
+ function showScene(){const scene=scenes[state.scene];if(!scene)return; $('story-setup').hidden=true;$('story-ending').hidden=true;$('story-scene').hidden=false;$('story-chapter-label').textContent='CHAPTER '+scene.chapter;$('story-scene-count').textContent='Scene '+state.visited+' of 5';$('story-scene-icon').textContent=scene.icon;$('story-scene-title').textContent=scene.title;$('story-scene-text').textContent=scene.text(state);$('story-feedback').textContent='';const choices=$('story-choices');choices.innerHTML='';scene.choices.forEach((choice)=>{const b=document.createElement('button');b.type='button';b.className='story-choice';b.textContent=choice.label;b.addEventListener('click',()=>pick(choice));choices.appendChild(b);});updateSide();}
+ function pick(choice){if(choice.friend)state.friend+=choice.friend;if(choice.curious)state.curious+=choice.curious;if(choice.brave)state.brave+=choice.brave;if(choice.clue&&!state.clues.includes(choice.clue))state.clues.push(choice.clue);$('story-feedback').textContent=choice.kind||'';if(choice.ending){state.ending=choice.ending;finish();return;}state.scene=choice.next;state.visited++;save();showScene();}
+ function finish(){save();$('story-scene').hidden=true;$('story-ending').hidden=false;const endings={open:['A New Circle of Friends','You chose to trust your new friends. Together, you decide to keep exploring the mystery of the charm. Paris feels a little more like home already.'],mystery:['The Curious Detective','Your careful choices lead you toward another mystery. The charm still has secrets, and you are ready to uncover them with your friends.'],hero:['A Heroic Promise','Your promise to help others brings everyone closer. Your adventure in Paris is only just beginning.']};const ending=endings[state.ending];$('story-ending-title').textContent=ending[0];$('story-ending-text').textContent=ending[1];$('story-ending-stats').innerHTML='';[['Friendship',state.friend],['Clues',state.clues.length],['Personality',state.personality]].forEach(([k,v])=>{const span=document.createElement('span');span.textContent=k+': '+v;$('story-ending-stats').appendChild(span);});updateSide();$('story-save-status').textContent='✓ Ending unlocked and saved on this device';}
+ function start(){const name=$('story-player-name').value.trim();if(!name){$('story-player-name').focus();$('story-player-name').setAttribute('aria-invalid','true');return;}state=fresh(name,$('story-personality').value);save();showScene();}
+ function reset(){state=null;try{localStorage.removeItem(KEY);}catch(e){}$('story-scene').hidden=true;$('story-ending').hidden=true;$('story-setup').hidden=false;$('story-player-name').value='';$('story-save-status').textContent='Ready for a new adventure.';updateSide();}
+ $('story-start').addEventListener('click',start);$('story-replay').addEventListener('click',reset);$('story-reset').addEventListener('click',reset);
+ const old=load();if(old){state=old;if(state.ending)finish();else showScene();$('story-save-status').textContent='✓ Previous adventure restored';}else updateSide();
+})();
 
 </script>
 </body></html>
