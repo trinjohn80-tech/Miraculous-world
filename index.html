@@ -91,13 +91,28 @@ nav button{white-space:nowrap}
 .theory-community-actions{display:grid;gap:10px}.theory-community-actions a{text-align:center;text-decoration:none}.theory-community-note{grid-column:1/-1;margin:0;font-size:12px;color:#71677d}.theory-local-heading{margin:22px 0 10px}.theory-local-heading h3{margin:0 0 5px}.theory-local-heading p{font-size:13px;color:var(--muted);margin:0}
 @media(max-width:700px){.theory-community{grid-template-columns:1fr}}
 
+
+/* 3D SCHOOL LIFE */
+.school3d-shell{background:linear-gradient(135deg,#101b2b,#202e42);color:#f7f8fc;border:1px solid #34465e;border-radius:24px;padding:18px;box-shadow:0 22px 60px #11182724}
+.school3d-intro{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:14px}.school3d-intro p{color:#c4d0df;max-width:650px;line-height:1.55;margin:6px 0}
+.school3d-stage{position:relative;min-height:520px;height:min(68vh,720px);background:#9bb8c7;border-radius:18px;overflow:hidden;border:1px solid #617b91}
+#school3d-canvas{display:block;width:100%;height:100%;touch-action:none}
+.school3d-hud{position:absolute;inset:12px 12px auto;display:flex;justify-content:space-between;gap:10px;pointer-events:none;align-items:flex-start}.school3d-pill{background:#101827d9;color:#fff;border:1px solid #ffffff26;border-radius:12px;padding:9px 12px;font-size:12px;font-weight:800;backdrop-filter:blur(8px)}.school3d-pill span{color:#9fe5c0}
+.school3d-help{position:absolute;left:12px;bottom:12px;background:#101827d9;color:#e8eef7;border:1px solid #ffffff26;border-radius:12px;padding:10px 12px;font-size:12px;max-width:260px;line-height:1.5;pointer-events:none}
+.school3d-dialog{position:absolute;right:12px;bottom:12px;width:min(360px,calc(100% - 24px));background:#111a2beF;border:1px solid #ffffff35;color:#fff;border-radius:16px;padding:16px;box-shadow:0 12px 36px #0005;backdrop-filter:blur(12px)}
+.school3d-dialog h3{margin:0 0 7px;font-size:18px}.school3d-dialog p{margin:0;color:#d3deeb;line-height:1.55;font-size:13px}.school3d-options{display:grid;gap:8px;margin-top:12px}.school3d-options button,.school3d-action{background:#f5f7fb;color:#182438;border:0;border-radius:10px;padding:10px 12px;text-align:left;font:inherit;font-size:13px;font-weight:800;cursor:pointer}.school3d-options button:hover,.school3d-action:hover{background:#ccebdc}
+.school3d-bottom{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start;margin-top:14px}.school3d-log{background:#172338;border:1px solid #34465e;border-radius:14px;padding:13px;color:#d4dfed;font-size:13px;line-height:1.6}.school3d-log strong{color:#9fe5c0}.school3d-controls{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.school3d-controls button{border:1px solid #526780;background:#26364c;color:#fff;border-radius:10px;padding:10px 12px;font-weight:800;cursor:pointer}.school3d-controls button:hover{background:#354c66}
+.school3d-pad{position:absolute;left:12px;bottom:80px;display:none;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,42px);gap:4px}.school3d-pad button{border:1px solid #ffffff55;border-radius:9px;background:#101827b8;color:white;font-size:17px;touch-action:none}
+.school3d-tip{color:#c4d0df;font-size:12px;line-height:1.55;margin:12px 2px 0}
+@media(max-width:700px){.school3d-stage{height:66vh;min-height:460px}.school3d-pad{display:grid}.school3d-help{max-width:170px;font-size:10px}.school3d-bottom{grid-template-columns:1fr}.school3d-controls{justify-content:flex-start}.school3d-dialog{bottom:12px;left:12px;right:12px;width:auto}.school3d-hud{inset:8px 8px auto}.school3d-pill{font-size:10px;padding:7px 9px}}
+
 </style>
 </head>
 <body>
 <header class="topbar"><div class="nav">
   <div class="brand"><span class="brand-mark">🐞</span> MIRACULOUS WORLD</div>
   <nav aria-label="Main navigation">
-    <button class="active" data-target="home">Home</button><button data-target="heroes">Heroes</button><button data-target="identities">Identity DB</button><button data-target="magic">Magic</button><button data-target="episodes">Seasons</button><button data-target="watch">Watch</button><button data-target="villains">Villains</button><button data-target="theories">Theories</button><button data-target="roleplay">Roleplay</button><button data-target="story-studio">📖 Story Studio</button><button data-target="rewards">Daily Rewards</button><button data-target="kwamis">Kwami Friends</button><button data-target="missions">Missions</button><button data-target="collection">Collection</button><button data-target="creator">Costume Lab</button><button data-target="team">Team Builder</button><button data-target="achievements">Trophies</button><button data-target="quiz">Quiz</button><button data-target="paris">Paris</button><button data-target="paris-life">Paris Life</button>
+    <button class="active" data-target="home">Home</button><button data-target="heroes">Heroes</button><button data-target="identities">Identity DB</button><button data-target="magic">Magic</button><button data-target="episodes">Seasons</button><button data-target="watch">Watch</button><button data-target="villains">Villains</button><button data-target="theories">Theories</button><button data-target="roleplay">Roleplay</button><button data-target="story-studio">📖 Story Studio</button><button data-target="school-3d">🎮 3D School Life</button><button data-target="rewards">Daily Rewards</button><button data-target="kwamis">Kwami Friends</button><button data-target="missions">Missions</button><button data-target="collection">Collection</button><button data-target="creator">Costume Lab</button><button data-target="team">Team Builder</button><button data-target="achievements">Trophies</button><button data-target="quiz">Quiz</button><button data-target="paris">Paris</button><button data-target="paris-life">Paris Life</button>
   </nav>
 </div></header>
 <section class="hero" id="home"><div class="hero-inner">
@@ -353,6 +368,23 @@ nav button{white-space:nowrap}
  </div>
 
 <p class="story-footnote">Progress and endings are saved locally in this browser on this device. They are not shared with other visitors.</p>
+</section>
+
+
+<section class="section" id="school-3d">
+ <div class="section-head"><div><div class="kicker">Explore, meet friends, make choices</div><h2>🎮 3D School Life</h2></div><p class="sub">Step into a 3D version of Collège Françoise Dupont. Walk around the courtyard, meet classmates, and shape your first school day.</p></div>
+ <div class="school3d-shell">
+  <div class="school3d-intro"><div><div class="eyebrow">PARIS • MONDAY • 8:10 AM</div><h2 style="margin:5px 0">Your First Day at School</h2><p>Use the keyboard or touch controls to explore. Walk close to a character and press E or tap them to start a conversation.</p></div><div class="school3d-pill">DAY 1 · <span id="s3d-objective">Meet your classmates</span></div></div>
+  <div class="school3d-stage" id="school3d-stage">
+   <canvas id="school3d-canvas" aria-label="Interactive 3D school courtyard"></canvas>
+   <div class="school3d-hud"><div class="school3d-pill">📍 <span id="s3d-location">School courtyard</span></div><div class="school3d-pill">✦ Friendship <span id="s3d-friendship">0</span></div></div>
+   <div class="school3d-help">WASD / arrow keys: walk<br>Mouse drag: look around<br>E: talk · Shift: jog</div>
+   <div class="school3d-pad" aria-label="Touch movement controls"><span></span><button data-move="forward">▲</button><span></span><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div>
+   <div class="school3d-dialog" id="s3d-dialog" hidden><h3 id="s3d-dialog-title">Welcome!</h3><p id="s3d-dialog-text"></p><div class="school3d-options" id="s3d-dialog-options"></div></div>
+  </div>
+  <div class="school3d-bottom"><div class="school3d-log" id="s3d-log" aria-live="polite"><strong>Story:</strong> You arrive at the school courtyard. Marinette and the others are nearby. Go say hello!</div><div class="school3d-controls"><button id="s3d-interact">E · Talk / interact</button><button id="s3d-reset">Restart school day</button></div></div>
+  <p class="school3d-tip">Your story choices and friendship points save on this device. This is the first playable 3D school-life chapter; it does not replace the existing Story Studio or Paris Life features.</p>
+ </div>
 </section>
 
 </main>
@@ -693,4 +725,91 @@ renderNewFeatures();
 })();
 
 </script>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+(()=>{
+ const canvas=document.getElementById('school3d-canvas'); if(!canvas)return;
+ const stage=document.getElementById('school3d-stage');
+ const $=id=>document.getElementById(id);
+ const KEY='miraculousWorld3DSchoolV1';
+ let saved={friendship:0,met:[],sketch:false,ending:false,log:'You arrive at the school courtyard. Marinette and the others are nearby. Go say hello!'};
+ try{saved={...saved,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0xa9c8d7);scene.fog=new THREE.Fog(0xa9c8d7,35,105);
+ const camera=new THREE.PerspectiveCamera(62,1,.1,180);camera.position.set(0,3.1,8);
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;
+ scene.add(new THREE.HemisphereLight(0xe8f5ff,0x63735d,2.1));
+ const sun=new THREE.DirectionalLight(0xffedcf,3.0);sun.position.set(-12,22,12);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-35;sun.shadow.camera.right=35;sun.shadow.camera.top=35;sun.shadow.camera.bottom=-35;scene.add(sun);
+ const mat=(color,roughness=.82)=>new THREE.MeshStandardMaterial({color,roughness});
+ const ground= new THREE.Mesh(new THREE.PlaneGeometry(150,150),mat(0x7c987c));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+ function box(x,y,z,w,h,d,color,opts={}){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color,opts.roughness??.8));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m}
+ function cylinder(x,y,z,r1,r2,h,color){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,16),mat(color));m.position.set(x,y,z);m.castShadow=true;scene.add(m);return m}
+ function sphere(x,y,z,r,color){const m=new THREE.Mesh(new THREE.SphereGeometry(r,20,16),mat(color));m.position.set(x,y,z);m.castShadow=true;scene.add(m);return m}
+ // stone school courtyard and path
+ box(0,.06,0,38,.12,30,0xb7b6a9);box(0,.13,7,7,.08,20,0xaaa99f);
+ // school facade, wings, roof and windows
+ box(0,4,-17,31,8,1.2,0xd8c9b7);box(0,8.1,-17,32,.35,1.5,0x514d4a);
+ box(-11,5,-16.25,5,2.2,.12,0x536c7b);box(-4,5,-16.25,5,2.2,.12,0x536c7b);box(4,5,-16.25,5,2.2,.12,0x536c7b);box(11,5,-16.25,5,2.2,.12,0x536c7b);
+ for(let x=-12;x<=12;x+=4)for(let y=3.7;y<=6.2;y+=2.5)box(x,y,-16.12,.12,2.3,.1,0xe9dfcf);
+ box(0,2,-16.1,3.3,4,.35,0x5b463d);box(0,1,-15.88,1.35,2.1,.08,0x344e5b);
+ // side buildings
+ box(-20,3,-4,1,6,23,0xd8c9b7);box(20,3,-4,1,6,23,0xd8c9b7);
+ // paving tiles
+ for(let x=-17;x<=17;x+=3)for(let z=-12;z<=12;z+=3){const tile=new THREE.Mesh(new THREE.BoxGeometry(2.85,.025,2.85),mat(((x+z)/3)%2?0xc4c0b5:0xbab7ac));tile.position.set(x,.205,z);tile.receiveShadow=true;scene.add(tile)}
+ // garden planters and trees
+ function tree(x,z){box(x,.7,z,1.5,1.2,1.5,0x8b765d);cylinder(x,2.4,z,.22,.32,3,0x70513a);sphere(x,4,z,.95,0x547d5d);sphere(x-.55,3.8,z+.15,.65,0x668d66);sphere(x+.55,3.7,z-.1,.68,0x4f7655)}
+ [-14,14].forEach(x=>[-9,0,9].forEach(z=>tree(x,z)));
+ // benches and fountain
+ for(let z of [-5,4]){box(-7,.8,z,3,.18,.75,0x79563d);box(-7,1.2,z-.28,3,.75,.16,0x79563d);[-8.1,-5.9].forEach(x=>box(x,.4,z,.16,.8,.16,0x444b50))}
+ cylinder(7,.45,-2,2,2,.45,0x9da9ad);cylinder(7,.8,-2,1.45,1.45,.25,0x8aaeb6);cylinder(7,1.25,-2,.12,.12,.9,0x8bbcc7);sphere(7,1.8,-2,.22,0xb8e6f2);
+ // distant Paris rooftops / skyline
+ for(let i=0;i<13;i++){const x=-40+i*6;const h=5+(i*7%8);box(x,h/2,-39,4,h,4,[0xb5a69b,0x9caaa8,0xb6b0a1][i%3]);const roof=new THREE.Mesh(new THREE.ConeGeometry(2.9,2.6,4),mat(0x66565a));roof.position.set(x,h+1,-39);roof.rotation.y=Math.PI/4;scene.add(roof)}
+ // distant Eiffel Tower silhouette
+ cylinder(31,7,-31,.12,.8,14,0x5d6670);for(let y=2;y<13;y+=3){box(31,y,-31,3.2-y*.17,.12,1.1,0x5d6670)}cylinder(31,15,-31,.08,.08,3,0x5d6670);
+ // player
+ const player=new THREE.Group();scene.add(player);const body=new THREE.Mesh(new THREE.CapsuleGeometry(.42,.85,5,10),mat(0x263d65));body.position.y=1.1;body.castShadow=true;player.add(body);const head=new THREE.Mesh(new THREE.SphereGeometry(.34,20,16),mat(0xd8a987));head.position.y=1.95;head.castShadow=true;player.add(head);const hair=new THREE.Mesh(new THREE.SphereGeometry(.36,16,12),mat(0x3b2c2b));hair.position.set(0,2.15,-.05);hair.scale.set(1,.65,1);player.add(hair);player.position.set(0,0,8);
+ // NPCs
+ const npcs=[];
+ function npc(name,x,z,shirt,hairColor,dialog){const g=new THREE.Group();scene.add(g);const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.38,.8,5,10),mat(shirt));torso.position.y=1.05;torso.castShadow=true;g.add(torso);const h=new THREE.Mesh(new THREE.SphereGeometry(.32,18,14),mat(0xe0b28f));h.position.y=1.9;g.add(h);const hair=new THREE.Mesh(new THREE.SphereGeometry(.36,16,12),mat(hairColor));hair.position.set(0,2.08,-.04);hair.scale.set(1,.65,1);g.add(hair);g.position.set(x,0,z);npcs.push({name,group:g,dialog});return g}
+ npc('Marinette',-4,1,0x304c85,0x27303c,'Hi! You must be the new student. I’m Marinette. I can show you around if you like.');
+ npc('Adrien',3,-4,0xd8c64e,0x9a7043,'Hey! Welcome to our school. The courtyard is a good place to meet everyone.');
+ npc('Alya',-9,-5,0x8c3848,0x34251f,'I’m Alya. I love finding interesting stories. Have you explored the school yet?');
+ npc('Nino',9,4,0x4d8a77,0x34251f,'What’s up? Glad you made it. We should all hang out after class!');
+ // lost sketchbook
+ const book=box(5,.36,5,.65,.13,.48,0x9d4258);book.rotation.y=.5;book.userData.isBook=true;
+ const keys={};let yaw=0,drag=false,lastX=0,lastY=0,pitch=-.12;let moveTouch={};
+ const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+ let lastLog=saved.log||'You arrive at the school courtyard. Marinette and the others are nearby. Go say hello!';
+ function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
+ function log(msg){lastLog=msg;$('s3d-log').innerHTML='<strong>Story:</strong> '+msg;persist()}
+ function setDialog(title,txt,choices){$('s3d-dialog').hidden=false;$('s3d-dialog-title').textContent=title;$('s3d-dialog-text').textContent=txt;const root=$('s3d-dialog-options');root.innerHTML='';choices.forEach(c=>{const b=document.createElement('button');b.textContent=c.label;b.onclick=()=>{c.run();};root.appendChild(b)})}
+ function closeDialog(){$('s3d-dialog').hidden=true}
+ function talk(n){if(saved.met.includes(n.name)){setDialog(n.name,'Good to see you again! I’ll see you around.',[{label:'See you later',run:closeDialog}]);return}
+  const responses={
+   Marinette:[['Sit with you at lunch',()=>{saved.friendship+=2;saved.met.push(n.name);log('You made a friendly first impression on Marinette. She invites you to sit with the group at lunch.');closeDialog();update()}],['Ask for a tour',()=>{saved.friendship+=1;saved.met.push(n.name);log('Marinette offers to show you the art room and the library after class.');closeDialog();update()}]],
+   Adrien:[['Tell him you are excited to be here',()=>{saved.friendship+=2;saved.met.push(n.name);log('Adrien welcomes you and says he hopes you enjoy your first day.');closeDialog();update()}],['Ask about the school club',()=>{saved.friendship+=1;saved.met.push(n.name);log('Adrien tells you about the clubs and activities students can join.');closeDialog();update()}]],
+   Alya:[['Ask what is interesting around Paris',()=>{saved.friendship+=2;saved.met.push(n.name);log('Alya shares a few favorite places and says she is always looking for a good story.');closeDialog();update()}],['Offer to help with her school blog',()=>{saved.friendship+=2;saved.met.push(n.name);log('Alya is excited that you want to help with the school blog.');closeDialog();update()}]],
+   Nino:[['Ask about music and games',()=>{saved.friendship+=2;saved.met.push(n.name);log('Nino tells you about his favorite music and invites you to hang out after class.');closeDialog();update()}],['Plan a group hangout',()=>{saved.friendship+=1;saved.met.push(n.name);log('Nino says he will ask everyone about a group hangout.');closeDialog();update()}]]
+  };
+  setDialog(n.name,n.dialog,responses[n.name].map(([label,run])=>({label,run})).concat([{label:'Maybe later',run:closeDialog}]));
+ }
+ function interact(){let closest=null,dist=4;for(const n of npcs){const d=player.position.distanceTo(n.group.position);if(d<dist){dist=d;closest=n}}if(closest){talk(closest);return}if(player.position.distanceTo(book.position)<3){if(!saved.sketch){saved.sketch=true;book.visible=false;setDialog('A lost sketchbook','You found a sketchbook near the fountain. There is a name written inside. Should you return it?', [{label:'Take it to the front office',run:()=>{saved.friendship+=2;log('You decide to return the sketchbook to the front office. Doing the right thing makes your first day feel special.');closeDialog();update()}},{label:'Ask your classmates who it belongs to',run:()=>{saved.friendship+=1;log('You ask your classmates about the sketchbook. Someone may recognize it.');closeDialog();update()}}]);persist();return}}
+  log('Explore the courtyard and walk closer to a classmate or the sketchbook to interact.')}
+ function update(){ $('s3d-friendship').textContent=saved.friendship;$('s3d-objective').textContent=saved.ending?'First day complete':saved.met.length<4?'Meet your classmates':'Find the lost sketchbook';$('s3d-log').innerHTML='<strong>Story:</strong> '+lastLog;if(saved.met.length===4&&saved.sketch&&!saved.ending){saved.ending=true;setDialog('A great first day','You met your classmates and helped return a lost sketchbook. Your first day at Collège Françoise Dupont is off to a wonderful start!',[{label:'Celebrate your first day',run:()=>{closeDialog();log('First day complete! Your friendships and choices have been saved.');update()}}]);persist()}}
+ function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(stage);resize();
+ function keydown(e){keys[e.key.toLowerCase()]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(e.key.toLowerCase()))e.preventDefault();if(e.key.toLowerCase()==='e')interact();if(e.key==='Escape')closeDialog()}function keyup(e){keys[e.key.toLowerCase()]=false}window.addEventListener('keydown',keydown);window.addEventListener('keyup',keyup);
+ canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);canvas.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*.005;pitch=Math.max(-.65,Math.min(.35,pitch+dy*.003))});
+ canvas.addEventListener('click',e=>{const rect=canvas.getBoundingClientRect();pointer.x=((e.clientX-rect.left)/rect.width)*2-1;pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(scene.children,true);for(const hit of hits){let obj=hit.object;while(obj.parent&&!npcs.some(n=>n.group===obj))obj=obj.parent;const n=npcs.find(n=>n.group===obj);if(n){if(player.position.distanceTo(n.group.position)<7)talk(n);else log('Walk closer to '+n.name+' to start a conversation.');return}}});
+ $('s3d-interact').addEventListener('click',interact);$('s3d-reset').addEventListener('click',()=>{saved={friendship:0,met:[],sketch:false,ending:false,log:'A fresh school day begins. Go meet your classmates!'};book.visible=true;closeDialog();log(saved.log);update();player.position.set(0,0,8)});
+ document.querySelectorAll('[data-move]').forEach(b=>{const k=b.dataset.move;const map={forward:'w',back:'s',left:'a',right:'d'};b.addEventListener('pointerdown',e=>{e.preventDefault();moveTouch[map[k]]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>moveTouch[map[k]]=false))});
+ let prev=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-prev)/1000,.04);prev=now;
+  let forward=(keys.w||keys.arrowup||moveTouch.w?1:0)-(keys.s||keys.arrowdown||moveTouch.s?1:0);let side=(keys.d||keys.arrowright||moveTouch.d?1:0)-(keys.a||keys.arrowleft||moveTouch.a?1:0);
+  if(forward||side){const speed=(keys.shift?7:4.2)*dt;const dir=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));player.position.addScaledVector(dir,forward*speed);player.position.addScaledVector(right,side*speed);player.position.x=THREE.MathUtils.clamp(player.position.x,-16,16);player.position.z=THREE.MathUtils.clamp(player.position.z,-12,12);player.rotation.y=yaw+Math.atan2(side,forward)}
+  const target=new THREE.Vector3(player.position.x+Math.sin(yaw)*9,player.position.y+4.2,player.position.z+Math.cos(yaw)*9);camera.position.lerp(target,.12);camera.lookAt(player.position.x,1.2,player.position.z);
+  npcs.forEach((n,i)=>{n.group.position.y=Math.sin(now*.0015+i)*.025});
+  renderer.render(scene,camera)}
+ requestAnimationFrame(animate);$('s3d-log').innerHTML='<strong>Story:</strong> '+lastLog;update();
+})();
+</script>
+
 </body></html>
