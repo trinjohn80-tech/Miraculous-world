@@ -93,6 +93,14 @@ nav button{white-space:nowrap}
 
 
 /* 3D SCHOOL LIFE */
+.school3d-entry{position:absolute;z-index:8;inset:0;display:grid;place-items:center;padding:20px;background:linear-gradient(135deg,#101827ed,#253a51eF);backdrop-filter:blur(9px);color:#fff}
+.school3d-entry-card{width:min(470px,100%);max-height:100%;overflow:auto;background:#17263a;border:1px solid #ffffff30;border-radius:20px;padding:22px;box-shadow:0 18px 60px #0008}
+.school3d-entry-card h3{font-size:25px;margin:4px 0 8px}.school3d-entry-card p{color:#cfdae8;font-size:13px;line-height:1.5}
+.school3d-entry-card label{display:block;font-size:12px;font-weight:800;margin:14px 0 6px;color:#dce8f6}
+.school3d-entry-card input,.school3d-entry-card select{width:100%;padding:12px;border:1px solid #60748b;border-radius:10px;background:#f7f9fc;color:#152238;font:inherit}
+.school3d-entry-card button{width:100%;margin-top:16px;padding:13px;border:0;border-radius:11px;background:#b9f0d1;color:#13283a;font-weight:900;font-size:14px;cursor:pointer}
+.school3d-entry-card button:hover{background:#d4f8e3}.school3d-entry-note{font-size:11px!important;color:#aebed0!important}
+
 .school3d-shell{background:linear-gradient(135deg,#101b2b,#202e42);color:#f7f8fc;border:1px solid #34465e;border-radius:24px;padding:18px;box-shadow:0 22px 60px #11182724}
 .school3d-intro{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:14px}.school3d-intro p{color:#c4d0df;max-width:650px;line-height:1.55;margin:6px 0}
 .school3d-stage{position:relative;min-height:520px;height:min(68vh,720px);background:#9bb8c7;border-radius:18px;overflow:hidden;border:1px solid #617b91}
@@ -376,8 +384,21 @@ nav button{white-space:nowrap}
  <div class="school3d-shell">
   <div class="school3d-intro"><div><div class="eyebrow">PARIS • MONDAY • 8:10 AM</div><h2 style="margin:5px 0">Your First Day at School</h2><p>Use the keyboard or touch controls to explore. Walk close to a character and press E or tap them to start a conversation.</p></div><div class="school3d-pill">DAY 1 · <span id="s3d-objective">Meet your classmates</span></div></div>
   <div class="school3d-stage" id="school3d-stage">
+   <div class="school3d-entry" id="s3d-entry">
+    <div class="school3d-entry-card">
+     <div class="eyebrow">CREATE YOUR STUDENT</div><h3>Before you enter Paris…</h3>
+     <p>Choose how you’ll be known at school and which Miraculous you carry. Your adventure starts after you create your student.</p>
+     <label for="s3d-player-name">Your name</label><input id="s3d-player-name" maxlength="22" placeholder="Enter your name" autocomplete="off">
+     <label for="s3d-miraculous">Choose your Miraculous</label>
+     <select id="s3d-miraculous">
+      <option value="Ladybug">Ladybug — Creation</option><option value="Black Cat">Black Cat — Destruction</option><option value="Fox">Fox — Illusion</option><option value="Turtle">Turtle — Protection</option><option value="Bee">Bee — Immobilization</option><option value="Mouse">Mouse — Multiplication</option><option value="Dragon">Dragon — Elemental powers</option><option value="Snake">Snake — Second chance</option><option value="Horse">Horse — Voyage</option><option value="Rabbit">Rabbit — Burrow</option><option value="Pig">Pig — Jubilation</option><option value="Ox">Ox — Resistance</option><option value="Tiger">Tiger — Clout</option><option value="Rooster">Rooster — Sublimation</option><option value="Goat">Goat — Genesis</option><option value="Dog">Dog — Fetch</option><option value="Monkey">Monkey — Uproar</option><option value="Butterfly">Butterfly — Transmission</option><option value="Peacock">Peacock — Emotion</option>
+     </select>
+     <button id="s3d-enter">Enter the 3D school world ✨</button>
+     <p class="school3d-entry-note">You can restart the school day and choose a different student profile later. Your choices are saved on this device.</p>
+    </div>
+   </div>
    <canvas id="school3d-canvas" aria-label="Interactive 3D school courtyard"></canvas>
-   <div class="school3d-hud"><div class="school3d-pill">📍 <span id="s3d-location">School courtyard</span></div><div class="school3d-pill">✦ Friendship <span id="s3d-friendship">0</span></div></div>
+   <div class="school3d-hud"><div class="school3d-pill">📍 <span id="s3d-location">School courtyard</span></div><div class="school3d-pill"><span id="s3d-profile-label">Student</span> · <span id="s3d-miraculous-label">Miraculous</span> · Friendship <span id="s3d-friendship">0</span></div></div>
    <div class="school3d-help">WASD / arrow keys: walk<br>Mouse drag: look around<br>E: talk · Shift: jog</div>
    <div class="school3d-pad" aria-label="Touch movement controls"><span></span><button data-move="forward">▲</button><span></span><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div>
    <div class="school3d-dialog" id="s3d-dialog" hidden><h3 id="s3d-dialog-title">Welcome!</h3><p id="s3d-dialog-text"></p><div class="school3d-options" id="s3d-dialog-options"></div></div>
@@ -780,7 +801,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
  const keys={};let yaw=0,drag=false,lastX=0,lastY=0,pitch=-.12;let moveTouch={};
  const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
  let lastLog=saved.log||'You arrive at the school courtyard. Marinette and the others are nearby. Go say hello!';
- function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}
+ function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}}\n $('s3d-player-name').value=saved.playerName||'';$('s3d-miraculous').value=saved.miraculous||'Ladybug';\n $('s3d-enter').addEventListener('click',()=>{const name=$('s3d-player-name').value.trim();if(!name){$('s3d-player-name').focus();$('s3d-player-name').setCustomValidity('Please enter your name.');$('s3d-player-name').reportValidity();return}$('s3d-player-name').setCustomValidity('');saved.playerName=name;saved.miraculous=$('s3d-miraculous').value;persist();$('s3d-profile-label').textContent=name;$('s3d-miraculous-label').textContent=saved.miraculous+' Miraculous';$('s3d-entry').hidden=true;log('Welcome, '+name+'! You arrive at Collège Françoise Dupont carrying the '+saved.miraculous+' Miraculous. Your first school day begins!');});\n $('s3d-player-name').addEventListener('input',()=> $('s3d-player-name').setCustomValidity(''));
  function log(msg){lastLog=msg;$('s3d-log').innerHTML='<strong>Story:</strong> '+msg;persist()}
  function setDialog(title,txt,choices){$('s3d-dialog').hidden=false;$('s3d-dialog-title').textContent=title;$('s3d-dialog-text').textContent=txt;const root=$('s3d-dialog-options');root.innerHTML='';choices.forEach(c=>{const b=document.createElement('button');b.textContent=c.label;b.onclick=()=>{c.run();};root.appendChild(b)})}
  function closeDialog(){$('s3d-dialog').hidden=true}
@@ -800,7 +821,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
  function keydown(e){keys[e.key.toLowerCase()]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(e.key.toLowerCase()))e.preventDefault();if(e.key.toLowerCase()==='e')interact();if(e.key==='Escape')closeDialog()}function keyup(e){keys[e.key.toLowerCase()]=false}window.addEventListener('keydown',keydown);window.addEventListener('keyup',keyup);
  canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointerup',()=>drag=false);canvas.addEventListener('pointercancel',()=>drag=false);canvas.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;yaw-=dx*.005;pitch=Math.max(-.65,Math.min(.35,pitch+dy*.003))});
  canvas.addEventListener('click',e=>{const rect=canvas.getBoundingClientRect();pointer.x=((e.clientX-rect.left)/rect.width)*2-1;pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(scene.children,true);for(const hit of hits){let obj=hit.object;while(obj.parent&&!npcs.some(n=>n.group===obj))obj=obj.parent;const n=npcs.find(n=>n.group===obj);if(n){if(player.position.distanceTo(n.group.position)<7)talk(n);else log('Walk closer to '+n.name+' to start a conversation.');return}}});
- $('s3d-interact').addEventListener('click',interact);$('s3d-reset').addEventListener('click',()=>{saved={friendship:0,met:[],sketch:false,ending:false,log:'A fresh school day begins. Go meet your classmates!'};book.visible=true;closeDialog();log(saved.log);update();player.position.set(0,0,8)});
+ $('s3d-interact').addEventListener('click',interact);$('s3d-reset').addEventListener('click',()=>{saved={...saved,friendship:0,met:[],sketch:false,ending:false,log:'A fresh school day begins. Go meet your classmates!'};book.visible=true;closeDialog();log(saved.log);update();player.position.set(0,0,8)});
  document.querySelectorAll('[data-move]').forEach(b=>{const k=b.dataset.move;const map={forward:'w',back:'s',left:'a',right:'d'};b.addEventListener('pointerdown',e=>{e.preventDefault();moveTouch[map[k]]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>moveTouch[map[k]]=false))});
  let prev=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-prev)/1000,.04);prev=now;
   let forward=(keys.w||keys.arrowup||moveTouch.w?1:0)-(keys.s||keys.arrowdown||moveTouch.s?1:0);let side=(keys.d||keys.arrowright||moveTouch.d?1:0)-(keys.a||keys.arrowleft||moveTouch.a?1:0);
