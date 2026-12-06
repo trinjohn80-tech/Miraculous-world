@@ -403,7 +403,7 @@ nav button{white-space:nowrap}
    <div class="school3d-pad" aria-label="Touch movement controls"><span></span><button data-move="forward">▲</button><span></span><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div>
    <div class="school3d-dialog" id="s3d-dialog" hidden><h3 id="s3d-dialog-title">Welcome!</h3><p id="s3d-dialog-text"></p><div class="school3d-options" id="s3d-dialog-options"></div></div>
   </div>
-  <div class="school3d-bottom"><div class="school3d-log" id="s3d-log" aria-live="polite"><strong>Story:</strong> You arrive at the school courtyard. Marinette and the others are nearby. Go say hello!</div><div class="school3d-controls"><button id="s3d-interact">E · Talk / interact</button><button id="s3d-reset">Restart school day</button></div></div>
+  <div class="school3d-bottom"><div class="school3d-log" id="s3d-log" aria-live="polite"><strong>Story:</strong> You arrive at the school courtyard. Marinette, Adrien, Alya, Nino, and lots of classmates are nearby. Go say hello!</div><div class="school3d-controls"><button id="s3d-interact">E · Talk / interact</button><button id="s3d-reset">Restart school day</button></div></div>
   <p class="school3d-tip">Your story choices and friendship points save on this device. This is the first playable 3D school-life chapter; it does not replace the existing Story Studio or Paris Life features.</p>
  </div>
 </section>
@@ -796,6 +796,14 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
  npc('Adrien',3,-4,0xd8c64e,0x9a7043,'Hey! Welcome to our school. The courtyard is a good place to meet everyone.');
  npc('Alya',-9,-5,0x8c3848,0x34251f,'I’m Alya. I love finding interesting stories. Have you explored the school yet?');
  npc('Nino',9,4,0x4d8a77,0x34251f,'What’s up? Glad you made it. We should all hang out after class!');
+ npc('Chloé',-12,5,0xd7b84a,0xd7b84a,'Oh, you’re the new student? I suppose you can join us… if you can keep up.');
+ npc('Sabrina',-13,-2,0x9a596e,0x8a5940,'Hi! I’m Sabrina. Let me know if you need help finding a classroom.');
+ npc('Juleka',12,-6,0x563e70,0x33263c,'Hey. I’m Juleka. I’m usually a little quiet, but it’s nice to meet you.');
+ npc('Rose',-2,-9,0xf1a0b9,0xe5a0a0,'Hello! I’m Rose. I hope your first day is full of lovely surprises!');
+ npc('Mylène',5,8,0x9b8b65,0x654b3d,'Welcome! Have you seen the garden? It’s a peaceful place to take a break.');
+ npc('Ivan',-10,9,0x5a6d7d,0x3d302c,'Hey there. If you need a hand carrying books, just ask.');
+ npc('Max',12,8,0x3c617f,0x292929,'Hello. I can tell you where the computer club meets, if you are interested.');
+ npc('Kim',-6,-10,0x3c9a88,0x292323,'Hey! Want to hear about the sports activities at school?');
  // lost sketchbook
  const book=box(5,.36,5,.65,.13,.48,0x9d4258);book.rotation.y=.5;book.userData.isBook=true;
  const keys={};let yaw=0,drag=false,lastX=0,lastY=0,pitch=-.12;let moveTouch={};
@@ -815,6 +823,12 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
    Alya:[['Ask what is interesting around Paris',()=>{saved.friendship+=2;saved.met.push(n.name);log('Alya shares a few favorite places and says she is always looking for a good story.');closeDialog();update()}],['Offer to help with her school blog',()=>{saved.friendship+=2;saved.met.push(n.name);log('Alya is excited that you want to help with the school blog.');closeDialog();update()}]],
    Nino:[['Ask about music and games',()=>{saved.friendship+=2;saved.met.push(n.name);log('Nino tells you about his favorite music and invites you to hang out after class.');closeDialog();update()}],['Plan a group hangout',()=>{saved.friendship+=1;saved.met.push(n.name);log('Nino says he will ask everyone about a group hangout.');closeDialog();update()}]]
   };
+  if(!responses[n.name]){
+   responses[n.name]=[
+    ['Have a friendly chat',()=>{saved.friendship+=2;saved.met.push(n.name);log('You had a friendly conversation with '+n.name+'. You are starting to feel at home at school!');closeDialog();update()}],
+    ['Ask about their favorite school activity',()=>{saved.friendship+=1;saved.met.push(n.name);log(n.name+' tells you about a favorite school activity and invites you to join sometime.');closeDialog();update()}]
+   ];
+  }
   setDialog(n.name,n.dialog,responses[n.name].map(([label,run])=>({label,run})).concat([{label:'Maybe later',run:closeDialog}]));
  }
  function interact(){let closest=null,dist=4;for(const n of npcs){const d=player.position.distanceTo(n.group.position);if(d<dist){dist=d;closest=n}}if(closest){talk(closest);return}if(player.position.distanceTo(book.position)<3){if(!saved.sketch){saved.sketch=true;book.visible=false;setDialog('A lost sketchbook','You found a sketchbook near the fountain. There is a name written inside. Should you return it?', [{label:'Take it to the front office',run:()=>{saved.friendship+=2;log('You decide to return the sketchbook to the front office. Doing the right thing makes your first day feel special.');closeDialog();update()}},{label:'Ask your classmates who it belongs to',run:()=>{saved.friendship+=1;log('You ask your classmates about the sketchbook. Someone may recognize it.');closeDialog();update()}}]);persist();return}}
