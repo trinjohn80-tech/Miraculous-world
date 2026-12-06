@@ -76,6 +76,14 @@ nav button{white-space:nowrap}
 .story-layout{display:grid;grid-template-columns:minmax(210px,.72fr) minmax(0,1.8fr);gap:18px;align-items:start}.story-side{padding:20px}.story-side h3{margin:0 0 8px}.story-stat{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line,#e7e2ee);font-size:14px}.story-stat strong{color:var(--accent,#6746a5)}.story-progress{height:9px;border-radius:20px;background:#eee9f5;overflow:hidden;margin:17px 0 9px}.story-progress div{height:100%;width:0;background:linear-gradient(90deg,#e45c91,#7956c8);transition:width .25s}.story-inventory-title{margin-top:22px!important}.story-side ul{padding-left:20px;line-height:1.8;font-size:14px}.story-reset{width:100%;margin-top:12px}.story-play{padding:clamp(20px,4vw,38px);min-height:420px}.story-scene-icon{font-size:48px;margin:16px 0 10px}.story-play h3{font-size:clamp(23px,3vw,31px);margin:8px 0 12px}.story-play p{line-height:1.8}.story-play label{display:block;font-weight:700;margin:17px 0 7px}.story-play input,.story-play select{width:100%;padding:12px 13px;border:1px solid #d9d1e4;border-radius:12px;background:#fff;color:#29233b;font:inherit}.story-play #story-start{margin-top:22px}.story-scene-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.story-scene-text{white-space:pre-line;color:var(--text,#373044);font-size:16px}.story-choices{display:grid;gap:10px;margin-top:22px}.story-choice{width:100%;text-align:left;padding:14px 16px;border:1px solid #d8cce8;border-radius:14px;background:#faf7ff;color:#302442;font:inherit;font-weight:650;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}.story-choice:hover{transform:translateY(-2px);border-color:#8c69bd;background:#f2eafa}.story-feedback{min-height:26px;margin-top:14px;color:#6b4b96;font-size:14px}.story-ending-stats{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.story-ending-stats span{padding:9px 12px;border-radius:12px;background:#f2edf8;font-size:13px}.story-footnote{font-size:12px;color:var(--muted,#777);margin-top:14px}.story-side .muted,.story-play .muted{color:var(--muted,#777);font-size:13px}.story-play .kicker{font-size:11px;letter-spacing:2px;font-weight:800;color:#8a5bb0}.story-side .story-reset{font-size:13px}
 @media(max-width:760px){.story-layout{grid-template-columns:1fr}.story-side{order:2}.story-banner{align-items:flex-start}.story-emblem{font-size:42px}}
 
+
+/* PARIS LIFE SIMULATOR — everyday routines and choice-based activities */
+.life-sim-shell{margin-top:34px;padding:clamp(18px,3vw,30px);border:1px solid #e7d9ed;border-radius:25px;background:linear-gradient(145deg,#fff9fb,#f5f3ff)}
+.life-sim-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}.life-sim-heading h2{margin:6px 0;font-size:clamp(25px,4vw,36px)}.life-sim-heading p{max-width:650px;color:var(--muted);line-height:1.6;margin:0}.life-clock-card{flex:none;min-width:150px;padding:14px 17px;border-radius:17px;background:#211d3b;color:#fff;text-align:center}.life-clock-card span,.life-clock-card small{display:block;font-size:10px;letter-spacing:1.3px;color:#e3d7ef}.life-clock-card strong{display:block;font-size:26px;margin:5px 0}.life-setup-card{max-width:650px;margin:20px auto;padding:24px;background:#fff;border:1px solid #e8deef;border-radius:19px}.life-setup-card p{color:var(--muted);line-height:1.65}.life-setup-card label{display:block;font-size:13px;font-weight:800;margin:14px 0 6px}.life-setup-card input,.life-setup-card select{width:100%;padding:12px;border:1px solid #ddd4e7;border-radius:11px;font:inherit}.life-setup-card button{margin-top:18px}
+.life-status-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}.life-meter{padding:13px;border:1px solid #e8deef;border-radius:14px;background:#fff}.life-meter span{display:block;font-size:12px;color:#71677d}.life-meter strong{display:block;margin:5px 0;font-size:18px}.life-meter-track{height:7px;background:#eee8f3;border-radius:10px;overflow:hidden}.life-meter-track i{display:block;height:100%;width:50%;background:linear-gradient(90deg,#e75e8b,#8560c3);border-radius:10px}
+.life-main-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(230px,.8fr);gap:14px;align-items:start}.life-location-card,.life-side-card{padding:20px;background:#fff;border:1px solid #e8deef;border-radius:18px}.life-location-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.life-weather{font-size:12px;color:#6e6680}.life-location-card h3{font-size:25px;margin:12px 0 5px}.life-location-card>p{color:var(--muted);line-height:1.6}.life-npc-line{margin:16px 0;padding:14px;border-radius:13px;background:#f7f1fb;color:#493b5d;line-height:1.65;min-height:62px}.life-action-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.life-action{padding:13px;text-align:left;border:1px solid #e5d9ed;border-radius:13px;background:#fffaff;color:#332744;cursor:pointer}.life-action strong{display:block;margin-bottom:5px}.life-action small{display:block;color:#746980;line-height:1.4}.life-action:disabled{opacity:.45;cursor:not-allowed}.life-side-card h3{font-size:16px;margin:0 0 9px}.life-side-card h3:not(:first-child){margin-top:19px}.life-side-card ul{padding-left:19px;margin:0;color:#62596f;font-size:13px;line-height:1.8}.life-friend-list{display:grid;gap:8px}.life-friend{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#5d536b}.life-journal{max-height:170px;overflow:auto;font-size:12px;line-height:1.65;color:#665d72}.life-journal p{margin:0 0 7px}.life-side-card button{width:100%;margin-top:10px;font-size:12px}.life-travel{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px;padding:14px;border-radius:15px;background:#eee8f6}.life-travel>span{font-size:12px;font-weight:800;color:#5d4b73}.life-travel #life-places{display:flex;gap:7px;flex-wrap:wrap}.life-place{border:0;border-radius:99px;padding:8px 12px;background:#fff;color:#514163;font-weight:750;font-size:12px;cursor:pointer}.life-place.active{background:#33264c;color:#fff}.life-save-note{font-size:11px;color:var(--muted);margin:12px 0 0}
+@media(max-width:760px){.life-sim-heading{align-items:flex-start;flex-direction:column}.life-main-grid{grid-template-columns:1fr}.life-status-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.life-action-list{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -295,7 +303,43 @@ nav button{white-space:nowrap}
    </div>
   </div>
  </div>
- <p class="story-footnote">Progress and endings are saved locally in this browser on this device. They are not shared with other visitors.</p>
+ 
+ <div class="life-sim-shell" id="paris-life-sim">
+  <div class="life-sim-heading"><div><div class="kicker">A DAY IN YOUR PARIS LIFE</div><h2>🏙️ Paris Life Simulator</h2><p>Live a full day: follow a routine, visit places, build friendships, and decide how to spend your time.</p></div><div class="life-clock-card"><span>IN-GAME TIME</span><strong id="life-clock">7:00 AM</strong><small id="life-day-label">Day 1 · Monday</small></div></div>
+  <div id="life-setup" class="life-setup-card">
+   <h3>🌅 Create your everyday life</h3><p>Choose a name and a starting routine. Your day runs from 7:00 AM to 10:00 PM. A full day has plenty of activities and conversations to explore; you can pause and return whenever you like.</p>
+   <label for="life-name">Your name</label><input id="life-name" maxlength="24" placeholder="What should your friends call you?">
+   <label for="life-routine">Your weekday routine</label><select id="life-routine"><option value="student">Student — school first</option><option value="creative">Creative — make time for art</option><option value="social">Social — spend time with friends</option></select>
+   <button class="btn" id="life-start" type="button">Start my Paris day ✨</button>
+  </div>
+  <div id="life-game" hidden>
+   <div class="life-status-grid">
+    <div class="life-meter"><span>⚡ Energy</span><strong id="life-energy">100</strong><div class="life-meter-track"><i id="life-energy-bar"></i></div></div>
+    <div class="life-meter"><span>😊 Mood</span><strong id="life-mood">Happy</strong><div class="life-meter-track"><i id="life-mood-bar"></i></div></div>
+    <div class="life-meter"><span>🤝 Friendships</span><strong id="life-friends">0</strong><div class="life-meter-track"><i id="life-friends-bar"></i></div></div>
+    <div class="life-meter"><span>📚 Daily goals</span><strong id="life-goals">0 / 3</strong><div class="life-meter-track"><i id="life-goals-bar"></i></div></div>
+   </div>
+   <div class="life-main-grid">
+    <div class="life-location-card">
+     <div class="life-location-top"><span class="kicker">WHERE ARE YOU?</span><span class="life-weather" id="life-weather">☀️ Clear Paris morning</span></div>
+     <h3 id="life-location-name">🏠 Home</h3><p id="life-location-desc">A new day is beginning.</p>
+     <div class="life-npc-line" id="life-npc-line">Your day is ready to begin.</div>
+     <div class="life-action-list" id="life-actions"></div>
+    </div>
+    <aside class="life-side-card">
+     <h3>🗓️ Today's plan</h3><ul id="life-schedule"></ul>
+     <h3>💬 Friends</h3><div id="life-friend-list" class="life-friend-list"></div>
+     <h3>📓 Day journal</h3><div id="life-journal" class="life-journal">Your memories will appear here.</div>
+     <button class="btn secondary" id="life-next-day" type="button">Finish day & start tomorrow</button>
+     <button class="btn secondary" id="life-reset" type="button">Reset my life</button>
+    </aside>
+   </div>
+   <div class="life-travel"><span>Travel around Paris:</span><div id="life-places"></div></div>
+   <p class="life-save-note" id="life-save-note" aria-live="polite">Progress saves automatically on this device.</p>
+  </div>
+ </div>
+
+<p class="story-footnote">Progress and endings are saved locally in this browser on this device. They are not shared with other visitors.</p>
 </section>
 
 </main>
@@ -578,6 +622,61 @@ renderNewFeatures();
  function reset(){state=null;try{localStorage.removeItem(KEY);}catch(e){}$('story-scene').hidden=true;$('story-ending').hidden=true;$('story-setup').hidden=false;$('story-player-name').value='';$('story-save-status').textContent='Ready for a new adventure.';updateSide();}
  $('story-start').addEventListener('click',start);$('story-replay').addEventListener('click',reset);$('story-reset').addEventListener('click',reset);
  const old=load();if(old){state=old;if(state.ending)finish();else showScene();$('story-save-status').textContent='✓ Previous adventure restored';}else updateSide();
+})();
+
+
+/* PARIS LIFE SIMULATOR ENGINE */
+(function(){
+ const KEY='miraculousWorldParisLifeV2', $=id=>document.getElementById(id);
+ const places={
+  home:{name:'Home',emoji:'🏠',desc:'A cozy Paris apartment. Your day begins here, and you can return whenever you need a break.',weather:'☀️ Soft morning light',
+   actions:[['🥐','Have breakfast','Eat something and start the day with energy.',20,{energy:12,mood:5},'You sit down for breakfast. The city is waking up outside.'],['🧼','Get ready','Wash up, get dressed, and pack your bag.',20,{energy:2,mood:3},'You feel ready to head out into Paris.'],['📚','Study or read','Spend a quiet moment catching up on something.',30,{energy:-8,mood:2},'A little focused time helps you feel prepared.'],['😴','Take a rest','Slow down and recharge.',30,{energy:22,mood:4},'You take a peaceful break and feel refreshed.']]},
+  school:{name:'Collège Françoise Dupont',emoji:'🏫',desc:'Lessons, classmates, group projects, and unexpected moments in the school courtyard.',weather:'🎒 School day',
+   actions:[['📝','Attend class','Join the lesson and take notes.',45,{energy:-12,mood:2},'You focus on the lesson and add a few useful notes to your notebook.'],['👥','Work on a group project','Team up with classmates and share ideas.',30,{energy:-7,mood:7,friend:2,goal:'school'},'Alya shares an idea, Nino makes everyone laugh, and the group gets more organized.'],['🍎','Eat lunch with friends','Take a break and talk about the day.',30,{energy:8,mood:9,friend:3,goal:'social'},'You share lunch with Marinette, Adrien, Alya, and Nino. The conversation jumps from school to weekend plans.'],['🎨','Join an art activity','Help prepare a poster for the class.',30,{energy:-5,mood:8,friend:1,goal:'creative'},'Your classmates like your idea for the poster. It feels good to make something together.'],['📖','Visit the library','Find a quiet place to read or study.',30,{energy:-4,mood:3,goal:'study'},'The library is calm. You find a book that might come in handy for your next project.']]},
+  bakery:{name:'The Dupain-Cheng Bakery',emoji:'🥖',desc:'A welcoming bakery filled with warm pastries and friendly neighborhood conversations.',weather:'🥐 Fresh pastries',
+   actions:[['🧁','Help at the counter','Help Sabine organize an order.',30,{energy:-6,mood:7,friend:2,goal:'help'},'Sabine thanks you for helping. Marinette waves from the kitchen and asks how your day is going.'],['☕','Have a snack','Take a break with a little treat.',20,{energy:13,mood:8},'You enjoy a snack while watching the neighborhood go by.'],['💬','Talk with Marinette','Catch up and hear what she has been making.',20,{energy:1,mood:7,friend:2},'Marinette tells you about a new design idea. She seems happy you stopped by.'],['🧹','Tidy the tables','Help make the bakery welcoming for everyone.',20,{energy:-4,mood:5,friend:1,goal:'help'},'The tables are neat again, and a customer thanks you for being helpful.']]},
+  park:{name:'The Park',emoji:'🌳',desc:'A green space where neighbors walk, relax, and meet up after school.',weather:'🌿 Breezy and calm',
+   actions:[['🚶','Take a walk','Get some fresh air and explore the paths.',25,{energy:-3,mood:10},'A gentle walk clears your mind. You notice flowers beginning to bloom.'],['🐕','Help a neighbor','Help someone find a lost item or care for their dog.',25,{energy:-4,mood:8,friend:1,goal:'help'},'You help a neighbor and exchange a friendly wave. Small things make a community.'],['⚽','Play a friendly game','Join a casual game in the grass.',30,{energy:-13,mood:12,friend:2,goal:'social'},'The game gets everyone laughing. You make a new memory with your friends.'],['📷','Take photos','Capture a few lovely Paris moments.',20,{energy:-2,mood:8,goal:'creative'},'You take photos of the trees, the fountain, and the afternoon light.']]},
+  seine:{name:'The Seine',emoji:'🌉',desc:'Walk beside the river, watch the boats, and enjoy the view of Paris.',weather:'🌤️ Riverside breeze',
+   actions:[['🎨','Watch a street artist','See how a local artist creates a sketch.',25,{energy:-2,mood:8,friend:1},'The artist shows you a quick sketch of the bridge and tells you what inspired it.'],['📔','Write in your journal','Record a thought from your day.',20,{energy:1,mood:7,goal:'creative'},'You write down a moment you want to remember.'],['🚲','Explore the riverside','Discover another part of the river path.',30,{energy:-7,mood:9},'You discover a quiet spot with a lovely view across the water.'],['🤝','Meet up with friends','Arrange a relaxed riverside hangout.',30,{energy:3,mood:12,friend:3,goal:'social'},'Your friends arrive with stories from their day. The conversation carries on as the sun lowers.']]}
+ };
+ const names=['Marinette','Adrien','Alya','Nino'];
+ let game=null;
+ const weekdays=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+ function fresh(name,routine){return {name,routine,day:1,minute:420,place:'home',energy:90,mood:65,friends:{Marinette:0,Adrien:0,Alya:0,Nino:0},goals:[],journal:['7:00 AM — A new day begins in Paris.'],done:false}}
+ function timeText(m){let h=Math.floor(m/60),mins=m%60,ampm=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(mins).padStart(2,'0')+' '+ampm}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(game));$('life-save-note').textContent='✓ Your Paris life is saved on this device.'}catch(e){$('life-save-note').textContent='Your browser could not save progress.'}}
+ function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');return d&&d.name&&d.friends?d:null}catch(e){return null}}
+ function log(msg){game.journal.unshift(timeText(game.minute)+' — '+msg);game.journal=game.journal.slice(0,12)}
+ function clamp(){game.energy=Math.max(0,Math.min(100,game.energy));game.mood=Math.max(0,Math.min(100,game.mood))}
+ function render(){
+  $('life-setup').hidden=true;$('life-game').hidden=false;
+  $('life-clock').textContent=timeText(game.minute);$('life-day-label').textContent='Day '+game.day+' · '+weekdays[(game.day-1)%7];
+  $('life-energy').textContent=game.energy;$('life-energy-bar').style.width=game.energy+'%';
+  const mood=game.mood>=75?'Great':game.mood>=45?'Good':game.mood>=20?'Okay':'Low';
+  $('life-mood').textContent=mood;$('life-mood-bar').style.width=game.mood+'%';
+  const total=Object.values(game.friends).reduce((a,b)=>a+b,0);$('life-friends').textContent=total;$('life-friends-bar').style.width=Math.min(100,total*3)+'%';
+  $('life-goals').textContent=game.goals.length+' / 3';$('life-goals-bar').style.width=Math.min(100,game.goals.length/3*100)+'%';
+  const p=places[game.place];$('life-location-name').textContent=p.emoji+' '+p.name;$('life-location-desc').textContent=p.desc;$('life-weather').textContent=p.weather;
+  const lines={home:'Your home is quiet for now. You have a whole day ahead of you.',school:'Marinette: “I hope we get time to work on the project together!”',bakery:'Marinette: “Hi! It’s nice to see you. Want to hang out for a bit?”',park:'Alya: “This is a perfect afternoon for getting outside.”',seine:'Adrien: “Paris looks different from every part of the river, doesn’t it?”'};
+  $('life-npc-line').textContent=lines[game.place];
+  const root=$('life-actions');root.innerHTML='';
+  p.actions.forEach((a,i)=>{const b=document.createElement('button');b.className='life-action';b.type='button';b.disabled=game.done||game.minute>=1320||game.energy<=0;b.innerHTML='<strong>'+a[0]+' '+a[1]+'</strong><small>'+a[2]+' · '+a[3]+' min</small>';b.addEventListener('click',()=>act(i));root.appendChild(b)});
+  const travel=$('life-places');travel.innerHTML='';
+  Object.keys(places).forEach(k=>{const b=document.createElement('button');b.className='life-place'+(k===game.place?' active':'');b.textContent=places[k].emoji+' '+places[k].name;b.type='button';b.disabled=game.done||game.minute>=1320;b.addEventListener('click',()=>travelTo(k));travel.appendChild(b)});
+  $('life-friend-list').innerHTML='';names.forEach(n=>{const d=document.createElement('div');d.className='life-friend';d.innerHTML='<span>'+n+'</span><strong>'+game.friends[n]+' ✦</strong>';$('life-friend-list').appendChild(d)});
+  $('life-schedule').innerHTML='';[['7:00 AM','Wake up & get ready'],['8:00 AM','School or morning activity'],['12:00 PM','Lunch break'],['3:30 PM','Free time around Paris'],['7:00 PM','Evening with friends or family'],['10:00 PM','Day ends']].forEach(([t,v])=>{const li=document.createElement('li');li.textContent=t+' — '+v;$('life-schedule').appendChild(li)});
+  $('life-journal').innerHTML='';game.journal.forEach(v=>{const p=document.createElement('p');p.textContent=v;$('life-journal').appendChild(p)});
+  $('life-next-day').disabled=!game.done&&game.minute<1320;
+ }
+ function travelTo(k){if(game.place===k)return;const cost=10;if(game.minute+cost>=1320){game.minute=1320;endDay();return;}game.minute+=cost;game.energy-=2;game.place=k;log('Travelled to '+places[k].name+'.');clamp();save();render();}
+ function act(i){const a=places[game.place].actions[i];const effect=a[4];if(game.minute+a[3]>1320){game.minute=1320;endDay();return;}game.minute+=a[3];game.energy+=effect.energy||0;game.mood+=effect.mood||0;if(effect.friend){const who=game.place==='school'?'Alya':game.place==='bakery'?'Marinette':game.place==='park'?'Nino':'Adrien';game.friends[who]+=effect.friend;}if(effect.goal&&!game.goals.includes(effect.goal))game.goals.push(effect.goal);clamp();log(a[1]+'. '+a[5]);$('life-npc-line').textContent=a[5];if(game.minute>=1320)endDay();save();render();}
+ function endDay(){game.minute=1320;game.done=true;log('The day winds down. You head home, ready for a new day tomorrow.');$('life-npc-line').textContent='🌙 The city lights sparkle. Your day is complete — tomorrow brings new possibilities.';save();render();}
+ function start(){const n=$('life-name').value.trim();if(!n){$('life-name').focus();return;}game=fresh(n,$('life-routine').value);save();render();}
+ function nextDay(){if(!game.done&&game.minute<1320)return;game.day++;game.minute=420;game.place='home';game.energy=Math.min(100,game.energy+35);game.mood=Math.min(100,game.mood+15);game.goals=[];game.done=false;log('A fresh morning begins. Your energy and mood recover after a good night’s rest.');save();render();}
+ function reset(){game=null;try{localStorage.removeItem(KEY)}catch(e){}$('life-game').hidden=true;$('life-setup').hidden=false;$('life-name').value='';}
+ $('life-start').addEventListener('click',start);$('life-next-day').addEventListener('click',nextDay);$('life-reset').addEventListener('click',reset);
+ game=load();if(game){render();$('life-save-note').textContent='✓ Your previous Paris life has been restored.';}
 })();
 
 </script>
